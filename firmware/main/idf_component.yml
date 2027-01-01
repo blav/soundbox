@@ -1,2 +1,5 @@
 dependencies:
-  espressif/esp_lcd_gc9a01: "^2.0.4"
+  espressif/esp_lcd_gc9a01:
+    version: "^2.0.4"
+    rules:
+      - if: "target != linux"

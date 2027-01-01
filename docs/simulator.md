@@ -67,6 +67,38 @@ Test matériel, à lancer en premier sur la carte câblée :
 Ensuite, l'application affiche toutes les 10 s le temps de calcul maximal,
 les blocs en retard et les sous-alimentations audio (`underruns`).
 
+## Tâches du firmware sans carte
+
+    . $IDF_PATH/export.sh
+    tools/fw-sim.sh linux     # FreeRTOS sur Mac ou Linux
+    tools/fw-sim.sh qemu      # binaire ESP32-S3 réel, deux cœurs
+
+QEMU, une seule fois : `idf_tools.py install qemu-xtensa`, et les
+bibliothèques système demandées par la documentation ESP-IDF.
+
+Les deux exécutent les vraies tâches de `app_main.c` avec les périphériques
+simulés de `firmware/main/hal_sim.c` : sinus, XOR, silence, changements de mode
+continus, puis nouveau sinus. Le résultat est `SIM PASS` ou `SIM FAIL`.
+
+| | `linux` | `qemu` |
+|---|---|---|
+| Blocage, perte de commandes, erreur de son | oui | oui |
+| Démarrage, partitions, code Xtensa, deux cœurs | non | oui |
+| Files audio vidées (`underruns`) | information | vérifié |
+| Marge de pile des tâches | non | vérifié |
+| Estimation CPU (`cpu:`) | non | oui, optimiste |
+
+`hal_esp.c` n'y est pas exécuté : QEMU n'émule ni l'I2S ni l'ADC. Il est
+compilé en CI, et `hwtest` le vérifie sur la carte.
+
+Estimation CPU : QEMU avance de 4 ns par instruction, soit environ une
+instruction par cycle à 240 MHz. Les attentes de mémoire et de FPU ne sont pas
+comptées. Mesuré ainsi en x8 : 36 % d'un cœur (onde), 27 % (XOR). La carte
+donnera davantage ; `hwtest` fait foi.
+
+La tolérance de hauteur est de 2 % : la zone morte des potentiomètres
+(`DEADBAND`) décale la note de 1,6 % au plus selon le sens de rotation.
+
 ## Ce que le simulateur ne prouve pas
 
 Charge CPU réelle, ordonnancement des tâches, signaux I2S et SPI, bruit ADC

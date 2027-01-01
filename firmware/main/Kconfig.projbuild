@@ -2,6 +2,11 @@ menu "Soundbox"
     config SOUNDBOX_HWTEST
         bool "Build the hardware test instead of the application"
         default n
+    config SOUNDBOX_SIM
+        bool "Use simulated hardware and run the scripted test"
+        depends on !SOUNDBOX_HWTEST
+        default y if IDF_TARGET_LINUX
+        default n
     config SOUNDBOX_OVERSAMPLE
         int "Oversampling factor of the sound engine"
         range 1 8

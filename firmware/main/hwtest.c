@@ -11,7 +11,7 @@ static sb_engine_t engine;
 static int16_t block[SB_BLOCK];
 static uint16_t strip[SB_LCD_SIZE * SB_STRIP_ROWS];
 
-static void cpu_load(const sb_hal_t *hal) {
+void hwtest_cpu_load(const sb_hal_t *hal) {
   for (unsigned oversample = 1; oversample <= SB_MAX_OVERSAMPLE; oversample *= 2)
     for (int mode = 0; mode < 2; mode++) {
       sb_engine_init(&engine, oversample);
@@ -74,7 +74,7 @@ static void controls(const sb_hal_t *hal) {
 
 void hwtest_run(const sb_hal_t *hal) {
   for (;;) {
-    cpu_load(hal);
+    hwtest_cpu_load(hal);
     screen(hal);
     tone(hal);
     controls(hal);
