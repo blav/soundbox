@@ -319,6 +319,9 @@ dans la chaîne de puissance du haut-parleur.
 
 ## 8. Affectation des GPIO
 
+Schéma de câblage et liste des soudures :
+[docs/pinout.md](docs/pinout.md).
+
 Proposition pour une carte ESP32-S3 générique.
 
 | Fonction | GPIO |
@@ -360,8 +363,8 @@ Configuration logicielle :
 | BCLK | GPIO16 |
 | LRC | GPIO17 |
 | DIN | GPIO18 |
-| GAIN | Configuration à vérifier |
-| SD | Configuration à vérifier |
+| GAIN | Libre (9 dB) |
+| SD | Libre (mono, à contrôler) |
 | SPK+ | Haut-parleur + |
 | SPK- | Haut-parleur - |
 
@@ -910,15 +913,15 @@ de confirmation précédemment consultés.
 
 | Composant | Qté | Statut |
 |---|---:|---|
-| ESP32-S3 N8R2 | 1 | Commandé |
-| SW6106 | 1 | Commandé |
-| Protection 1S | 1 | Commandée |
+| ESP32-S3 N8R2 | 1 | Reçu |
+| SW6106 | 1 | Reçu |
+| Protection 1S | 1 | Reçue, calibre 3 A ou 5–6 A à confirmer |
 | Batterie 18650 | 1 | Commandée, à qualifier |
-| MAX98357A | 1 | Commandé |
+| MAX98357A | 1 | Reçu |
 | Potentiomètre B10K | 4 | Achat non confirmé |
 | Bouton de potentiomètre | 4 | Achat non confirmé |
 | Haut-parleur 8 ohms 3 W | 1 | Achat non confirmé |
-| Support 18650 | 1 | Achat non confirmé |
+| Support 18650 | 1 | Reçu |
 | Commutateur SPST | 1 | Achat non confirmé |
 | Interrupteur général | 1 | Achat non confirmé |
 | Condensateur 100 nF | 5 | Achat non confirmé |
@@ -1235,7 +1238,7 @@ Recherches utiles :
 - [ ] Acheter les potentiomètres.
 - [ ] Acheter les boutons.
 - [ ] Acheter le haut-parleur.
-- [ ] Acheter le support de batterie.
+- [x] Acheter le support de batterie.
 - [ ] Acheter les interrupteurs.
 - [ ] Acheter les condensateurs.
 - [ ] Acheter la visserie et les inserts.
