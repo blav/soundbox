@@ -1,0 +1,11 @@
+menu "Soundbox"
+    config SOUNDBOX_HWTEST
+        bool "Build the hardware test instead of the application"
+        default n
+    config SOUNDBOX_OVERSAMPLE
+        int "Oversampling factor of the sound engine"
+        range 1 8
+        default 8
+        help
+            Reduce it if the hardware test shows that the CPU load is too high.
+endmenu

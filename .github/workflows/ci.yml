@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  host:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libsdl2-dev
+      - if: runner.os == 'macOS'
+        run: brew install ninja sdl2
+      - run: cmake -S . -B build -G Ninja && cmake --build build
+      - run: ctest --test-dir build -j4 --output-on-failure
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sounds-${{ matrix.os }}
+          path: build/out
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.7
+    strategy:
+      matrix:
+        include:
+          - { name: app, defaults: sdkconfig.defaults }
+          - { name: hwtest, defaults: sdkconfig.defaults;sdkconfig.hwtest }
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -C firmware -D SDKCONFIG_DEFAULTS="${{ matrix.defaults }}" build

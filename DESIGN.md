@@ -801,6 +801,9 @@ audibles involontaires.
 
 ## 12. Tests logiciels sur Mac
 
+Réalisé : voir [docs/simulator.md](docs/simulator.md). Les scénarios
+remplacent l'outil `soundbox-wav` envisagé ci-dessous.
+
 Le moteur DSP doit être utilisable sans ESP32.
 
 Développer un outil CLI capable de générer un WAV.
@@ -1252,16 +1255,16 @@ Recherches utiles :
 
 ### Phase 2 — Développement DSP sur Mac
 
-- [ ] Initialiser le dépôt Git.
-- [ ] Configurer CMake et les tests.
-- [ ] Implémenter les accumulateurs de phase.
-- [ ] Implémenter les formes d'onde.
-- [ ] Implémenter les trois oscillateurs XOR.
-- [ ] Développer le générateur WAV.
+- [x] Initialiser le dépôt Git.
+- [x] Configurer CMake et les tests.
+- [x] Implémenter les accumulateurs de phase.
+- [x] Implémenter les formes d'onde.
+- [x] Implémenter les trois oscillateurs XOR.
+- [x] Développer le générateur WAV.
 - [ ] Tester les textures sonores.
 - [ ] Ajuster les plages de fréquences.
-- [ ] Implémenter le volume.
-- [ ] Implémenter le suréchantillonnage si nécessaire.
+- [x] Implémenter le volume.
+- [x] Implémenter le suréchantillonnage si nécessaire.
 - [ ] Mesurer les performances.
 
 ### Phase 3 — Prototype électronique
