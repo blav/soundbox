@@ -313,9 +313,6 @@ La résistance de source atteint 25 kilo-ohms à mi-course :
 il fournit le courant d'échantillonnage de l'ADC et réduit
 le bruit. Constante de temps : 2,5 ms au plus.
 
-Des potentiomètres B10K restent possibles sans autre
-changement.
-
 Ne jamais alimenter les potentiomètres en 5 V
 lorsqu'ils sont directement connectés aux ADC.
 

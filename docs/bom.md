@@ -19,7 +19,7 @@ capture de l'annonce. « — » : inconnu.
 
 | Composant | Valeur | Qté | Emplacement | Statut |
 |---|---|---:|---|---|
-| Potentiomètre | **B100K**, 100 kΩ **linéaire**, 3 cosses, montage façade | 4 | Volume, A, B, C | Achat non confirmé |
+| Potentiomètre | **B100K**, 100 kΩ **linéaire**, 3 cosses, montage façade | 4 | Volume, A, B, C | Valeur confirmée : les 4 sont des B100K |
 | Condensateur céramique | 100 nF, X7R, ≥ 10 V | 4 | Cosses 2 et 1 de chaque potentiomètre, **obligatoire** | Achat non confirmé |
 | Condensateur céramique | 100 nF, X7R, ≥ 10 V | 1 | Vin/GND de l'ampli | Achat non confirmé |
 | Condensateur électrolytique | 470 µF, ≥ 10 V, polarisé | 1 | Vin/GND de l'ampli | Achat non confirmé |
@@ -27,8 +27,6 @@ capture de l'annonce. « — » : inconnu.
 
 - Ne pas prendre de potentiomètre A100K (logarithmique) : le logiciel applique
   déjà les courbes de volume et de fréquence.
-- Des B10K conviennent aussi, sans changer ni le câblage ni le logiciel. Ils
-  sont moins sensibles au bruit.
 
 ## 3. Batterie et support
 
