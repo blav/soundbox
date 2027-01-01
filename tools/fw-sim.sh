@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the firmware tasks without a board: tools/fw-sim.sh linux|qemu [idf.py options]
-# Needs an active ESP-IDF environment (. $IDF_PATH/export.sh).
+# Needs an active ESP-IDF environment: see docs/deployment.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 kind=${1:?linux or qemu}; shift

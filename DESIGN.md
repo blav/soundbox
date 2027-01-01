@@ -573,6 +573,9 @@ pour générer des fichiers WAV et tester les algorithmes.
 
 ### 10.3. Organisation proposée du dépôt
 
+Proposition initiale. Organisation réelle :
+[docs/architecture.md](docs/architecture.md).
+
     soundbox/
     ├── README.md
     ├── CLAUDE.md

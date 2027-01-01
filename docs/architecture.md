@@ -1,0 +1,71 @@
+# Architecture logicielle
+
+Ce document décrit le code existant. En cas d'écart avec DESIGN.md
+(proposition initiale), il fait foi.
+
+## Principe
+
+Tout ce qui peut se tromper sans matériel est portable et testé sur PC.
+Une seule frontière sépare ce code du matériel : `app/include/sb_hal.h`,
+quatre fonctions.
+
+```mermaid
+flowchart TD
+    APP[app/ : commandes, écran, logique] --> DSP[dsp/ : moteur sonore]
+    APP --> HAL{{sb_hal.h}}
+    HAL -.-> ESP[firmware/main/hal_esp.c<br/>pilotes réels]
+    HAL -.-> FSIM[firmware/main/hal_sim.c<br/>FreeRTOS Linux, QEMU]
+    HAL -.-> SIM[sim/main.c<br/>scénarios, horloge simulée]
+    HAL -.-> LIVE[sim/live.c<br/>fenêtre SDL]
+```
+
+| Dossier | Rôle |
+|---|---|
+| `dsp/` | `sb_engine` : oscillateurs, suréchantillonnage, filtre, volume, fondus |
+| `app/` | `sb_controls` (ADC vers positions), `sb_ui` (dessin), `sb_app` (étapes des tâches) |
+| `sim/` | Simulateur à scénarios, fenêtre interactive, mesures audio, WAV et PNG |
+| `tests/` | Tests Unity, scénarios, références dans `golden/` |
+| `firmware/` | Projet ESP-IDF : tâches, pilotes, périphériques simulés, test matériel |
+| `tools/` | Installation d'ESP-IDF hors registre, simulation du firmware |
+
+## Trajet d'un réglage
+
+1. `controls_read` donne les valeurs ADC brutes (0 à 4095) et l'interrupteur.
+2. `sb_controls_update` : bornes, filtre, zone morte, anti-rebond. Résultat :
+   `sb_params_t`, positions de 0 à 1 et mode.
+3. `sb_mailbox` publie un état cohérent, sans verrou. Le lecteur n'attend
+   jamais : si l'écriture est en cours, il garde l'état précédent.
+4. Tâche audio : `sb_engine_set_params`, puis rendu d'un bloc.
+   Tâche écran : redessin seulement si une valeur a changé.
+
+## Tâches du firmware
+
+| Tâche | Cœur | Priorité | Rythme |
+|---|---:|---:|---|
+| audio | 1 | 20 | Bloc de 240 échantillons (5 ms), cadencé par l'I2S |
+| control | 0 | 10 | 10 ms |
+| display | 0 | 3 | 50 ms, par bandes de 20 lignes |
+| supervisor (`app_main`) | 0 | 1 | Statistiques toutes les 10 s |
+
+File DMA audio : 4 blocs, soit 20 ms.
+
+## Moteur sonore
+
+- 48 kHz, 16 bits, mono, envoyé sur les deux canaux I2S.
+- Phases entières 32 bits. Calcul en `float` : le processeur n'a pas de
+  calcul `double` matériel.
+- Génération à 384 kHz (x8), filtre FIR de 256 coefficients, décimation.
+- Ordre : oscillateurs, filtre, suppression du continu, volume, fondu, limite.
+- Changement de mode : fondu de sortie de 10 ms, bascule, fondu d'entrée.
+- Progression logarithmique des fréquences ; volume au carré de la position.
+
+## Choix et raisons
+
+| Choix | Raison |
+|---|---|
+| Pas de tampon plein écran | Une bande de 9,6 Ko suffit ; pas de PSRAM nécessaire |
+| Suppression du continu à 10 Hz | Le XOR de deux oscillateurs égaux est une constante |
+| Filtre coupé à 20 kHz | Évite le repliement audible ; reste environ -37 dB au pire |
+| Gain maximal 0,35 | Aucun écrêtage possible ; niveau réel à mesurer pour un enfant |
+| Zone morte et non paliers | Le bruit ADC ne bouge pas la note, la rotation reste continue |
+| Broche 3V3 pour BLK | Circuit de rétroéclairage du module inconnu |
