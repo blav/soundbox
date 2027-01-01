@@ -19,7 +19,9 @@ Il faut ESP-IDF v5.5.7, la même version qu'en CI.
 
 ## 3. CI
 
-`.github/workflows/ci.yml` s'exécute à chaque push :
+`.github/workflows/ci.yml` s'exécute à chaque mise à jour d'une pull
+request et à chaque push sur `main`. Une branche sans pull request n'est pas
+testée en CI.
 
 | Travail | Rôle |
 |---|---|
