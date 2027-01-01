@@ -27,4 +27,5 @@ exécuté ce code** : le câblage, les pilotes et l'alimentation restent à vali
 | [docs/simulator.md](docs/simulator.md) | Simulateurs, scénarios, test matériel |
 | [docs/deployment.md](docs/deployment.md) | De la modification au programme dans la carte |
 | [docs/pinout.md](docs/pinout.md) | Schéma de câblage, soudures, contrôles électriques |
+| [docs/bom.md](docs/bom.md) | Nomenclature : pièces, valeurs, statuts |
 | [CLAUDE.md](CLAUDE.md) | Règles de travail pour Claude Code |

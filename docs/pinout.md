@@ -5,7 +5,7 @@ comparer chaque sérigraphie avant de souder. **Montage non encore testé.**
 
 ![Schéma de câblage](images/cablage.svg)
 
-Impression A3 : [cablage.pdf](images/cablage.pdf).
+Impression A3 : [cablage.pdf](images/cablage.pdf). Pièces : [bom.md](bom.md).
 
 ## 1. Liste des soudures
 
@@ -35,7 +35,9 @@ USB en bas). « N° » = position depuis l'antenne.
 | ☐ | 22 | GND | Rail GND | noir |
 
 - Cosse 1 des 4 potentiomètres : GND.
-- 100 nF entre les cosses 2 et 1 de chaque potentiomètre.
+- 100 nF entre les cosses 2 et 1 de chaque potentiomètre, **obligatoire** :
+  les potentiomètres sont des B100K.
+- Fils des cosses 2 courts, éloignés du haut-parleur et de l'ampli.
 - Potentiomètre vu de l'arrière, cosses en bas : 3 – 2 – 1 de gauche à droite.
   Si la rotation est inversée, permuter les cosses 1 et 3.
 
@@ -61,6 +63,10 @@ GND, VCC, SCL, SDA, RES, DC, CS, BLK.
 | ☐ | SD | Libre : la résistance du module sélectionne (G+D)/2 |
 | ☐ | GAIN | Libre : 9 dB (relié à Vin : 6 dB, moins fort) |
 | ☐ | + / − | Haut-parleur, **jamais à GND** |
+
+Haut-parleur **4 Ω, 3 W**, un seul : c'est l'impédance minimale de l'ampli, ne pas
+en ajouter un second en parallèle. Avant de souder, mesurer environ 3 à 4 Ω à ses
+bornes. Premier essai à faible volume ; si le son est trop fort, relier GAIN à Vin.
 
 Au plus près de Vin/GND : 470 µF (≥ 10 V, + sur Vin) et 100 nF.
 
@@ -113,6 +119,14 @@ Selon la fiche technique, le SW6106 charge à **2,5 A sous 5 V** et à
 - Utiliser un chargeur 5 V simple avec un câble USB-A vers USB-C, pas un
   chargeur USB-C PD ni un chargeur rapide.
 - Contrôler l'échauffement du support et de ses fils à 2,5 A.
+
+### Bruit des potentiomètres
+
+Avec 100 kΩ, les entrées ADC captent environ dix fois plus les parasites
+qu'avec 10 kΩ. Avant de souder, mesurer environ 100 kΩ entre les cosses 1 et 3.
+
+Si l'étape `controls` du test matériel montre plus de ± 15 : raccourcir les
+fils, puis déplacer le 100 nF côté ESP32, entre le GPIO et GND.
 
 ### Coupure automatique
 

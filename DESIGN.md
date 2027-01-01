@@ -213,7 +213,7 @@ flowchart LR
     POT[4 potentiomètres] --> MCU
     MODE[Sélecteur de mode] --> MCU
     MCU -->|I2S| AMP
-    AMP --> HP[Haut-parleur 8 ohms]
+    AMP --> HP[Haut-parleur 4 ohms]
     MCU -->|SPI| TFT[Écran GC9A01]
 ```
 
@@ -264,14 +264,19 @@ Cinq modules commandés.
 
 Caractéristiques retenues :
 
-- Impédance : 8 ohms.
+- Impédance : 4 ohms.
 - Puissance nominale : 3 W.
 - Mono.
 - Dimensions à déterminer.
 
 La puissance effectivement disponible sous 5 V
-est de l'ordre de 1,8 W sur 8 ohms, selon le module
+est de l'ordre de 3 W sur 4 ohms, selon le module
 et le niveau de distorsion accepté.
+
+Le logiciel reste loin de cette limite. Calcul au volume
+maximal, avec un gain de 9 dB : environ 0,4 W en sinus et
+0,8 W en signal carré. C'est le double de ce que donnerait
+un haut-parleur de 8 ohms (+3 dB). À mesurer.
 
 ### Attention
 
@@ -287,12 +292,12 @@ destiné à un enfant.
 
 ## 7. Potentiomètres
 
-Quatre potentiomètres linéaires B10K.
+Quatre potentiomètres linéaires B100K.
 
 Caractéristiques :
 
-- Résistance : 10 kilo-ohms.
-- Courbe linéaire.
+- Résistance : 100 kilo-ohms.
+- Courbe linéaire (marquage B, et non A).
 - Trois broches.
 - Montage sur façade.
 - Axe compatible avec des boutons amovibles.
@@ -302,14 +307,16 @@ Câblage de chaque potentiomètre :
     3,3 V
       |
       |
-    [ 10K ] ---- Curseur ---- GPIO ADC
+    [100K ] ---- Curseur ---- GPIO ADC
       |                         |
       |                       100 nF
       |                         |
      GND ---------------------- GND
 
-Le condensateur de 100 nF permet de réduire le bruit
-sur la mesure analogique.
+Le condensateur de 100 nF est obligatoire avec 100 kilo-ohms.
+La résistance de source atteint 25 kilo-ohms à mi-course :
+il fournit le courant d'échantillonnage de l'ADC et réduit
+le bruit. Constante de temps : 2,5 ms au plus.
 
 Ne jamais alimenter les potentiomètres en 5 V
 lorsqu'ils sont directement connectés aux ADC.
@@ -924,29 +931,7 @@ de confirmation précédemment consultés.
 
 ## 14. Nomenclature par appareil
 
-| Composant | Qté | Statut |
-|---|---:|---|
-| ESP32-S3 N8R2 | 1 | Reçu |
-| SW6106 | 1 | Reçu |
-| Protection 1S | 1 | Reçue, calibre 3 A ou 5–6 A à confirmer |
-| Batterie 18650 | 1 | Commandée, à qualifier |
-| MAX98357A | 1 | Reçu |
-| Potentiomètre B10K | 4 | Achat non confirmé |
-| Bouton de potentiomètre | 4 | Achat non confirmé |
-| Haut-parleur 8 ohms 3 W | 1 | Achat non confirmé |
-| Support 18650 | 1 | Reçu |
-| Commutateur SPST | 1 | Achat non confirmé |
-| Interrupteur général | 1 | Achat non confirmé |
-| Condensateur 100 nF | 5 | Achat non confirmé |
-| Condensateur 470 µF | 1 | Achat non confirmé |
-| Écran GC9A01 1,28" | 1 | Acheté (lot de 5) |
-| Bouton poussoir | 1 | Facultatif |
-| Fils électriques | Divers | À vérifier |
-| Connecteurs | Divers | À vérifier |
-| Plaque de prototypage | 1 | À vérifier |
-| Inserts laiton | Divers | Achat non confirmé |
-| Vis M3 | Divers | Achat non confirmé |
-| Boîtier PLA | 1 | À concevoir |
+Liste unique, avec statuts : [docs/bom.md](docs/bom.md).
 
 ## 15. Achats complémentaires
 
@@ -954,9 +939,9 @@ de confirmation précédemment consultés.
 
 Mots-clés AliExpress :
 
-- B10K linear potentiometer panel mount
+- B100K linear potentiometer panel mount
 - Potentiometer knob 6mm shaft
-- 8 ohm 3W speaker
+- 4 ohm 3W speaker
 - 18650 battery holder single cell
 - SPST toggle switch
 - Mini rocker power switch
