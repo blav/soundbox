@@ -69,7 +69,7 @@ les blocs en retard et les sous-alimentations audio (`underruns`).
 
 ## Tâches du firmware sans carte
 
-    . $IDF_PATH/export.sh
+    . $IDF_PATH/export.sh     # ou tools/setup-idf.sh, voir deployment.md
     tools/fw-sim.sh linux     # FreeRTOS sur Mac ou Linux
     tools/fw-sim.sh qemu      # binaire ESP32-S3 réel, deux cœurs
 
