@@ -1,0 +1,12 @@
+# Pure 440 Hz sine: pitch, no harmonics, no aliasing.
+duration 2
+set 0 volume 1
+set 0 a 440hz
+set 0 b 0
+set 0 c 0
+expect freq 0.5 2 438 442
+expect rms 0.5 2 0.23 0.26
+expect dc 0.5 2 -0.002 0.002
+expect centroid 0.5 2 430 450
+expect alias 0.5 2 -200 -60
+expect clipped 0 2 0 0

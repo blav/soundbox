@@ -1,0 +1,13 @@
+# Sweep through all waveforms, then vibrato.
+duration 6
+set 0 volume 0.8
+set 0 a 220hz
+ramp 0.5 3.5 b 0 1
+ramp 4 5.5 c 0 1
+expect freq 0 0.5 218 222
+expect centroid 0 0.5 210 235
+expect centroid 3.5 4 400 1200
+expect peak 0 6 0.1 0.6
+expect clipped 0 6 0 0
+shot 0.3 sine
+shot 3.9 square

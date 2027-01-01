@@ -1,0 +1,16 @@
+# Bad hardware: noisy ADC, pots that do not reach the rails, one slow block.
+duration 4
+seed 7
+noise 15
+range 90 3930
+bounce 15
+set 0 volume 1
+set 0 a 300hz
+set 0 b 0
+ramp 2 2.5 volume 1 0
+stall 1 9
+expect freq 0.5 2 292 308
+expect alias 0.5 2 -200 -40
+expect peak 3 4 0 0
+expect late 0 4 1 1
+expect frames 0 4 5 20

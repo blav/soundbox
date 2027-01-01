@@ -1,0 +1,44 @@
+// Application logic. Each step is called by one task; the tasks share only the mailbox.
+#pragma once
+#include <stdatomic.h>
+
+#include "sb_controls.h"
+#include "sb_hal.h"
+#include "sb_ui.h"
+
+#define SB_BLOCK 240          // 5 ms
+#define SB_DISPLAY_PERIOD_MS 50
+#define SB_STRIP_ROWS 20
+
+// Single-writer snapshot of the controls. Never blocks the reader.
+typedef struct {
+  atomic_uint sequence;
+  atomic_uint word[5];
+} sb_mailbox_t;
+
+void sb_mailbox_write(sb_mailbox_t *m, const sb_params_t *p);
+bool sb_mailbox_read(sb_mailbox_t *m, sb_params_t *p); // false: busy, p is unchanged
+
+typedef struct {
+  sb_hal_t hal;
+  sb_mailbox_t mailbox;
+  // control task
+  sb_controls_t controls;
+  // audio task
+  sb_engine_t engine;
+  sb_params_t audio_params;
+  int16_t block[SB_BLOCK];
+  uint64_t last_write_us;
+  // display task
+  sb_params_t shown;
+  bool drawn;
+  uint16_t strip[SB_LCD_SIZE * SB_STRIP_ROWS];
+  // statistics, written by the audio task
+  atomic_uint late_blocks;   // rendering took longer than the block lasts
+  atomic_uint max_render_us;
+} sb_app_t;
+
+void sb_app_init(sb_app_t *a, const sb_hal_t *hal, unsigned oversample); // also does the first control step
+void sb_app_control_step(sb_app_t *a);  // every SB_CONTROL_PERIOD_MS
+void sb_app_audio_step(sb_app_t *a);    // continuously; audio_write sets the pace
+bool sb_app_display_step(sb_app_t *a);  // every SB_DISPLAY_PERIOD_MS; true if it drew

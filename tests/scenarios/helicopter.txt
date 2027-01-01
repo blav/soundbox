@@ -1,0 +1,13 @@
+# The sound the project is about: two close oscillators chopped by a slow one.
+duration 5
+set 0 mode xor
+set 0 volume 0.8
+set 0 a 90hz
+set 0 b 97hz
+set 0 c 8hz
+ramp 1 4 c 8hz 16hz
+expect peak 0.1 5 0.2 0.6
+expect dc 0 5 -0.01 0.01
+expect clipped 0 5 0 0
+expect late 0 5 0 0
+shot 0.5 start

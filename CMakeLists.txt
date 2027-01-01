@@ -1,0 +1,60 @@
+# Host build: portable code, tests and simulator. The ESP32 firmware has its own project in firmware/.
+cmake_minimum_required(VERSION 3.20)
+project(soundbox C)
+include(FetchContent)
+include(CTest)
+
+option(SOUNDBOX_SANITIZE "Address and undefined-behaviour sanitizers" ON)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+if(SOUNDBOX_SANITIZE)
+  add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all)
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
+FetchContent_Declare(unity GIT_REPOSITORY https://github.com/ThrowTheSwitch/Unity GIT_TAG v2.6.1)
+FetchContent_MakeAvailable(unity)
+target_compile_definitions(unity PUBLIC UNITY_INCLUDE_DOUBLE)
+add_compile_options(-Wall -Wextra -Wshadow -Werror)
+
+add_library(soundbox dsp/sb_engine.c app/sb_app.c app/sb_controls.c app/sb_ui.c)
+target_include_directories(soundbox PUBLIC dsp/include app/include)
+target_link_libraries(soundbox PUBLIC m)
+# The ESP32-S3 has no double-precision FPU.
+target_compile_options(soundbox PRIVATE -Wdouble-promotion)
+
+add_library(simkit sim/analysis.c sim/files.c)
+target_include_directories(simkit PUBLIC sim)
+target_link_libraries(simkit PUBLIC soundbox)
+add_executable(soundbox-sim sim/main.c)
+target_link_libraries(soundbox-sim simkit)
+
+find_package(SDL2 QUIET)
+find_package(Threads REQUIRED)
+if(SDL2_FOUND)
+  add_executable(soundbox-live sim/live.c)
+  target_link_libraries(soundbox-live soundbox SDL2::SDL2)
+  add_test(NAME live COMMAND soundbox-live --frames 10)
+  set_tests_properties(live PROPERTIES ENVIRONMENT "SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;ASAN_OPTIONS=detect_leaks=0")
+else()
+  message(STATUS "SDL2 not found: soundbox-live is not built")
+endif()
+
+foreach(test engine app)
+  add_executable(test_${test} tests/test_${test}.c)
+  target_link_libraries(test_${test} simkit unity Threads::Threads)
+  add_test(NAME ${test} COMMAND test_${test})
+endforeach()
+
+set(ROOT ${CMAKE_CURRENT_SOURCE_DIR})
+file(GLOB scenarios CONFIGURE_DEPENDS tests/scenarios/*.txt)
+foreach(file ${scenarios})
+  get_filename_component(name ${file} NAME_WE)
+  add_test(NAME scenario_${name} COMMAND soundbox-sim -o ${CMAKE_BINARY_DIR}/out -g ${ROOT}/tests/golden ${file})
+endforeach()
+add_custom_target(update-golden
+  COMMAND soundbox-sim -o ${CMAKE_BINARY_DIR}/out -g ${ROOT}/tests/golden -u ${scenarios}
+  COMMENT "Replacing the reference files: review the differences before you commit")
