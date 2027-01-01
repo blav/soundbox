@@ -19,7 +19,7 @@
 <text x="1236" y="155" font-size="13" text-anchor="end" fill="#999">GND</text>
 <circle cx="1062" cy="180" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="180" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="185" font-size="13" text-anchor="start" fill="#999">3V3</text>
+<text x="1074" y="185" font-size="13" text-anchor="start" fill="#111" font-weight="bold">3V3</text>
 <text x="1236" y="185" font-size="13" text-anchor="end" fill="#999">TX</text>
 <circle cx="1062" cy="210" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="210" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -59,7 +59,7 @@
 <text x="1236" y="455" font-size="13" text-anchor="end" fill="#999">37</text>
 <circle cx="1062" cy="480" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="480" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="485" font-size="13" text-anchor="start" fill="#111" font-weight="bold">8</text>
+<text x="1074" y="485" font-size="13" text-anchor="start" fill="#999">8</text>
 <text x="1236" y="485" font-size="13" text-anchor="end" fill="#999">36</text>
 <circle cx="1062" cy="510" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="510" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -75,15 +75,15 @@
 <text x="1236" y="575" font-size="13" text-anchor="end" fill="#999">45</text>
 <circle cx="1062" cy="600" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="600" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="605" font-size="13" text-anchor="start" fill="#999">10</text>
+<text x="1074" y="605" font-size="13" text-anchor="start" fill="#111" font-weight="bold">10</text>
 <text x="1236" y="605" font-size="13" text-anchor="end" fill="#999">48</text>
 <circle cx="1062" cy="630" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="630" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="635" font-size="13" text-anchor="start" fill="#999">11</text>
+<text x="1074" y="635" font-size="13" text-anchor="start" fill="#111" font-weight="bold">11</text>
 <text x="1236" y="635" font-size="13" text-anchor="end" fill="#999">47</text>
 <circle cx="1062" cy="660" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="660" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="665" font-size="13" text-anchor="start" fill="#999">12</text>
+<text x="1074" y="665" font-size="13" text-anchor="start" fill="#111" font-weight="bold">12</text>
 <text x="1236" y="665" font-size="13" text-anchor="end" fill="#999">21</text>
 <circle cx="1062" cy="690" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="690" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -91,7 +91,7 @@
 <text x="1236" y="695" font-size="13" text-anchor="end" fill="#999">20</text>
 <circle cx="1062" cy="720" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="720" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="725" font-size="13" text-anchor="start" fill="#999">14</text>
+<text x="1074" y="725" font-size="13" text-anchor="start" fill="#111" font-weight="bold">14</text>
 <text x="1236" y="725" font-size="13" text-anchor="end" fill="#999">19</text>
 <circle cx="1062" cy="750" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="750" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -106,7 +106,7 @@
 <polyline points="75,150 1062,150" fill="none" stroke="#d32626" stroke-width="3" stroke-linejoin="round"/>
 <text x="905" y="143" font-size="14" text-anchor="start" fill="#d32626" font-weight="bold">3,3 V</text>
 <polyline points="165,190 985,190" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
-<text x="905" y="183" font-size="14" text-anchor="start" fill="#111" font-weight="bold">GND</text>
+<text x="850" y="183" font-size="14" text-anchor="start" fill="#111" font-weight="bold">GND</text>
 <polyline points="985,190 985,890" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="985" cy="890" r="5" fill="#222222"/>
 <circle cx="985" cy="780" r="5" fill="#222222"/>
@@ -257,26 +257,39 @@
 <polyline points="570,659 570,735" fill="none" stroke="#1f5fd0" stroke-width="3" stroke-linejoin="round"/>
 <path d="M490 735h100v28l30 42h-160l30-42z" fill="#eee" stroke="#333" stroke-width="2"/>
 <text x="540" y="790" font-size="14" text-anchor="middle" fill="#111" font-weight="bold">HP 8 Ω 3 W</text>
-<text x="632" y="760" font-size="13" text-anchor="start" fill="#d32626" font-weight="bold">Aucun fil du HP à GND</text>
-<rect x="740" y="640" width="190" height="95" rx="6" fill="#f7f7f7" stroke="#777" stroke-width="2" stroke-dasharray="8 5"/>
-<text x="835" y="698" font-size="15" text-anchor="middle" fill="#555" font-weight="bold">OLED I2C</text>
-<text x="835" y="716" font-size="11" text-anchor="middle" fill="#555">facultatif — lire la sérigraphie</text>
-<circle cx="765" cy="652" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="765" y="676" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">GND</text>
-<circle cx="810" cy="652" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="810" y="676" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">VCC</text>
-<circle cx="855" cy="652" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="855" y="676" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">SCL</text>
-<circle cx="900" cy="652" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="900" y="676" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">SDA</text>
-<polyline points="1062,480 900,480 900,646" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<polyline points="1062,570 855,570 855,646" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<polyline points="810,646 810,625" fill="none" stroke="#d32626" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<text x="810" y="618" font-size="12" text-anchor="middle" fill="#d32626" font-weight="bold">3,3 V</text>
-<polyline points="765,646 765,620 735,620 735,630" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
-<polyline points="724,630 746,630" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
-<polyline points="728,635 742,635" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
-<polyline points="732,640 738,640" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="480" y="832" font-size="13" text-anchor="start" fill="#d32626" font-weight="bold">Aucun fil du HP à GND</text>
+<rect x="742" y="742" width="232" height="98" rx="6" fill="#dbe9f7" stroke="#333" stroke-width="2"/>
+<text x="858" y="806" font-size="14" text-anchor="middle" fill="#111" font-weight="bold">Écran GC9A01 (SPI)</text>
+<text x="858" y="825" font-size="11" text-anchor="middle" fill="#111">vu côté écran, barrette en haut</text>
+<circle cx="757" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="757" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">GND</text>
+<polyline points="757,749 757,735 728,735 728,745" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="717,745 739,745" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="721,750 735,750" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="725,755 731,755" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="786" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="786" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">VCC</text>
+<polyline points="786,749 786,737" fill="none" stroke="#d32626" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="786" y="732" font-size="11" text-anchor="middle" fill="#d32626" font-weight="bold">3,3 V</text>
+<circle cx="815" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="815" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">SCL</text>
+<polyline points="1062,660 815,660 815,749" fill="none" stroke="#0b7a75" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="844" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="844" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">SDA</text>
+<polyline points="1062,630 844,630 844,749" fill="none" stroke="#7cb518" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="873" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="873" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">RES</text>
+<polyline points="1062,720 873,720 873,749" fill="none" stroke="#7f8c8d" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="902" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="902" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">DC</text>
+<polyline points="1062,570 902,570 902,749" fill="none" stroke="#5b6ee1" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="931" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="931" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">CS</text>
+<polyline points="1062,600 931,600 931,749" fill="none" stroke="#b8569c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="960" cy="755" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
+<text x="960" y="779" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">BLK</text>
+<polyline points="960,749 960,737" fill="none" stroke="#d32626" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="964" y="732" font-size="11" text-anchor="middle" fill="#d32626" font-weight="bold">3,3 V</text>
 <polyline points="110,860 1180,860" fill="none" stroke="#d32626" stroke-width="6" stroke-linejoin="round"/>
 <polyline points="110,890 1180,890" fill="none" stroke="#222222" stroke-width="6" stroke-linejoin="round"/>
 <text x="30" y="865" font-size="14" text-anchor="start" fill="#d32626" font-weight="bold">RAIL 5 V</text>
@@ -284,10 +297,12 @@
 <polyline points="1062,750 1010,750 1010,860" fill="none" stroke="#d32626" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1010" cy="860" r="5" fill="#d32626"/>
 <polyline points="1062,780 985,780" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
-<rect x="693" y="862" width="14" height="26" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>
-<circle cx="700" cy="860" r="5" fill="#d32626"/>
-<circle cx="700" cy="890" r="5" fill="#222222"/>
-<text x="700" y="846" font-size="12" text-anchor="middle" fill="#555">option : 100 Ω 1 W (note 4)</text>
+<rect x="343" y="862" width="14" height="26" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>
+<circle cx="350" cy="860" r="5" fill="#d32626"/>
+<circle cx="350" cy="890" r="5" fill="#222222"/>
+<text x="350" y="846" font-size="12" text-anchor="middle" fill="#555">option : 100 Ω 1 W (note 4)</text>
+<polyline points="1062,180 1012,180" fill="none" stroke="#d32626" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1008" y="176" font-size="12" text-anchor="end" fill="#d32626" font-weight="bold">écran 3,3 V</text>
 <text x="1040" y="235" font-size="12" text-anchor="end" fill="#111">volume</text>
 <text x="1040" y="265" font-size="12" text-anchor="end" fill="#111">A</text>
 <text x="1040" y="295" font-size="12" text-anchor="end" fill="#111">B</text>
@@ -296,8 +311,11 @@
 <text x="1040" y="385" font-size="12" text-anchor="end" fill="#111">BCLK</text>
 <text x="1040" y="415" font-size="12" text-anchor="end" fill="#111">LRC</text>
 <text x="1040" y="445" font-size="12" text-anchor="end" fill="#111">DIN</text>
-<text x="1040" y="475" font-size="12" text-anchor="end" fill="#111">SDA</text>
-<text x="1040" y="565" font-size="12" text-anchor="end" fill="#111">SCL</text>
+<text x="1040" y="565" font-size="12" text-anchor="end" fill="#111">DC</text>
+<text x="1040" y="595" font-size="12" text-anchor="end" fill="#111">CS</text>
+<text x="1040" y="625" font-size="12" text-anchor="end" fill="#111">SDA</text>
+<text x="1040" y="655" font-size="12" text-anchor="end" fill="#111">SCL</text>
+<text x="1040" y="715" font-size="12" text-anchor="end" fill="#111">RES</text>
 <rect x="30" y="950" width="190" height="130" rx="6" fill="#333" stroke="#333" stroke-width="2"/>
 <text x="125" y="1010" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">Support 18650</text>
 <text x="125" y="1032" font-size="12" text-anchor="middle" fill="#ffd24d" font-weight="bold">SANS cellule pour souder</text>
@@ -356,7 +374,7 @@
 <text x="1302" y="98" font-size="13" text-anchor="start" fill="#111" font-weight="bold">AVANT DE SOUDER</text>
 <text x="1302" y="118" font-size="13" text-anchor="start" fill="#111">1. Cellule retirée, USB débranchés.</text>
 <text x="1302" y="138" font-size="13" text-anchor="start" fill="#111">2. 5VIN = 5 V. 3V3 = potentiomètres</text>
-<text x="1302" y="158" font-size="13" text-anchor="start" fill="#111">    et OLED seulement.</text>
+<text x="1302" y="158" font-size="13" text-anchor="start" fill="#111">    et écran seulement.</text>
 <text x="1302" y="178" font-size="13" text-anchor="start" fill="#111">3. Rail 5 V : mesurer 4,75–5,25 V</text>
 <text x="1302" y="198" font-size="13" text-anchor="start" fill="#111">    AVANT de brancher ESP32 et ampli.</text>
 <text x="1302" y="218" font-size="13" text-anchor="start" fill="#111">4. Le SW6106 coupe le 5 V sous ~60 mA</text>
@@ -367,7 +385,7 @@
 <text x="1302" y="318" font-size="13" text-anchor="start" fill="#111">    pas dans l’ordre de l’ESP32.</text>
 <text x="1302" y="338" font-size="13" text-anchor="start" fill="#111">7. Charge = 2,5 A en 5 V, 4 A en 9/12 V.</text>
 <text x="1302" y="358" font-size="13" text-anchor="start" fill="#111">    Cellule non qualifiée : NE PAS charger.</text>
-<rect x="1290" y="530" width="295" height="235" rx="6" fill="#f8f8f8" stroke="#888" stroke-width="2"/>
+<rect x="1290" y="530" width="295" height="330" rx="6" fill="#f8f8f8" stroke="#888" stroke-width="2"/>
 <text x="1302" y="553" font-size="13" text-anchor="start" fill="#111" font-weight="bold">COULEURS DES FILS</text>
 <polyline points="1304,574 1340,574" fill="none" stroke="#d32626" stroke-width="5" stroke-linejoin="round"/>
 <text x="1350" y="579" font-size="13" text-anchor="start" fill="#111">+5 V / +3,3 V / + batterie</text>
@@ -389,6 +407,16 @@
 <text x="1350" y="731" font-size="13" text-anchor="start" fill="#111">GPIO17 LRC</text>
 <polyline points="1304,745 1340,745" fill="none" stroke="#7a5230" stroke-width="5" stroke-linejoin="round"/>
 <text x="1350" y="750" font-size="13" text-anchor="start" fill="#111">GPIO18 DIN</text>
+<polyline points="1304,764 1340,764" fill="none" stroke="#5b6ee1" stroke-width="5" stroke-linejoin="round"/>
+<text x="1350" y="769" font-size="13" text-anchor="start" fill="#111">GPIO9 écran DC</text>
+<polyline points="1304,783 1340,783" fill="none" stroke="#b8569c" stroke-width="5" stroke-linejoin="round"/>
+<text x="1350" y="788" font-size="13" text-anchor="start" fill="#111">GPIO10 écran CS</text>
+<polyline points="1304,802 1340,802" fill="none" stroke="#7cb518" stroke-width="5" stroke-linejoin="round"/>
+<text x="1350" y="807" font-size="13" text-anchor="start" fill="#111">GPIO11 écran SDA</text>
+<polyline points="1304,821 1340,821" fill="none" stroke="#0b7a75" stroke-width="5" stroke-linejoin="round"/>
+<text x="1350" y="826" font-size="13" text-anchor="start" fill="#111">GPIO12 écran SCL</text>
+<polyline points="1304,840 1340,840" fill="none" stroke="#7f8c8d" stroke-width="5" stroke-linejoin="round"/>
+<text x="1350" y="845" font-size="13" text-anchor="start" fill="#111">GPIO14 écran RES</text>
 <text x="1302" y="1070" font-size="13" text-anchor="start" fill="#d32626" font-weight="bold">Non validé sur le matériel reçu.</text>
 <text x="1302" y="1090" font-size="13" text-anchor="start" fill="#111">Voir docs/pinout.md pour les contrôles.</text>
 </svg>

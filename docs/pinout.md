@@ -17,6 +17,7 @@ USB en bas). « N° » = position depuis l'antenne.
 | ✓ | N° | ESP32 | Vers | Fil |
 |---|---:|---|---|---|
 | ☐ | 1 | 3V3 | Cosse 3 des 4 potentiomètres | rouge |
+| ☐ | 2 | 3V3 | Écran VCC et BLK | rouge |
 | ☐ | 4 | GPIO4 | Cosse 2, potentiomètre volume | orange |
 | ☐ | 5 | GPIO5 | Cosse 2, potentiomètre A | vert |
 | ☐ | 6 | GPIO6 | Cosse 2, potentiomètre B | bleu |
@@ -25,8 +26,11 @@ USB en bas). « N° » = position depuis l'antenne.
 | ☐ | 9 | GPIO16 | MAX98357A **BCLK** | turquoise |
 | ☐ | 10 | GPIO17 | MAX98357A **LRC** | rose |
 | ☐ | 11 | GPIO18 | MAX98357A **DIN** | marron |
-| ☐ | 12 | GPIO8 | OLED SDA (facultatif) | — |
-| ☐ | 15 | GPIO9 | OLED SCL (facultatif) | — |
+| ☐ | 15 | GPIO9 | Écran DC | indigo |
+| ☐ | 16 | GPIO10 | Écran CS | mauve |
+| ☐ | 17 | GPIO11 | Écran SDA (MOSI) | vert clair |
+| ☐ | 18 | GPIO12 | Écran SCL (SCK) | vert-bleu |
+| ☐ | 20 | GPIO14 | Écran RES | gris |
 | ☐ | 21 | 5VIN | Rail 5 V | rouge |
 | ☐ | 22 | GND | Rail GND | noir |
 
@@ -34,7 +38,19 @@ USB en bas). « N° » = position depuis l'antenne.
 - 100 nF entre les cosses 2 et 1 de chaque potentiomètre.
 - Potentiomètre vu de l'arrière, cosses en bas : 3 – 2 – 1 de gauche à droite.
   Si la rotation est inversée, permuter les cosses 1 et 3.
-- OLED : VCC sur 3V3, GND sur GND. L'ordre des broches varie selon le module.
+
+### Écran rond GC9A01
+
+Écran vu de face, barrette en haut, de gauche à droite :
+GND, VCC, SCL, SDA, RES, DC, CS, BLK.
+
+- C'est du **SPI**, malgré les noms SCL/SDA. GPIO8 devient libre.
+- Alimenter en **3,3 V**, pas en 5 V, pour garder les niveaux de l'ESP32.
+- BLK (rétroéclairage) sur 3,3 V : allumé en permanence. Ne pas le piloter
+  directement par un GPIO sans connaître son circuit sur le module.
+- Fils SPI courts : 10 à 15 cm au plus.
+- Premier essai : contrôler que le 3V3 reste à environ 3,3 V, écran allumé,
+  et que le régulateur de l'ESP32 ne chauffe pas anormalement.
 
 ### Ampli MAX98357A
 
@@ -101,7 +117,8 @@ Selon la fiche technique, le SW6106 charge à **2,5 A sous 5 V** et à
 ### Coupure automatique
 
 Le SW6106 coupe l'USB-A si la charge reste sous environ 60 mA pendant 32 s.
-L'ESP32 au repos peut passer sous ce seuil.
+L'ESP32 au repos peut passer sous ce seuil ; le rétroéclairage de l'écran
+ajoute une marge, à mesurer.
 
 - Mesurer le courant total, son coupé.
 - S'il est inférieur à 100 mA environ : ajouter 100 Ω / 1 W entre les rails
@@ -125,6 +142,7 @@ l'USB ; l'ampli est alors non alimenté et reste muet.
 | ESP32-S3 N8R2, broches soudées | [03](images/commandes/03-esp32-s3-n8r2.jpg) |
 | MAX98357A | [04](images/commandes/04-ampli-max98357a.jpg) |
 | BMS 1S, 8205A + DW01 | [05](images/commandes/05-protection-bms-1s.jpg) |
+| Écran GC9A01 1,28", lot de 5 | [06](images/commandes/06-ecran-gc9a01.jpg) |
 
 ## 5. Sources
 

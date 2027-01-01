@@ -30,7 +30,7 @@ Le montage sera reproduit numériquement sur un ESP32-S3.
 - Quatre potentiomètres.
 - Sélecteur de mode.
 - Interrupteur général.
-- Écran OLED facultatif.
+- Écran TFT rond GC9A01.
 - Boîtier personnalisé imprimé en 3D.
 - Aucun ordinateur nécessaire à l'utilisation.
 - Firmware développé avec Claude Code.
@@ -49,7 +49,7 @@ Le montage sera reproduit numériquement sur un ESP32-S3.
 | Commutateur SPST | Sélection du mode |
 | Interrupteur général | Marche / arrêt |
 | Bouton poussoir | Facultatif |
-| Écran OLED | Facultatif |
+| Écran TFT rond 1,28" | Affichage |
 
 Les trois paramètres sonores changent de signification
 selon le mode sélectionné.
@@ -196,7 +196,7 @@ Non retenues obligatoirement pour la première version :
         +---- ADC : potentiomètre B
         +---- ADC : potentiomètre C
         +---- GPIO : sélecteur de mode
-        +---- I2C : écran OLED facultatif
+        +---- SPI : écran TFT rond GC9A01
 
 Schéma fonctionnel, non encore validé électriquement.
 
@@ -214,7 +214,7 @@ flowchart LR
     MODE[Sélecteur de mode] --> MCU
     MCU -->|I2S| AMP
     AMP --> HP[Haut-parleur 8 ohms]
-    MCU -->|I2C| OLED[OLED facultatif]
+    MCU -->|SPI| TFT[Écran GC9A01]
 ```
 
 ## 5. Microcontrôleur
@@ -230,6 +230,7 @@ Configuration commandée :
 - Interfaces USB.
 - ADC.
 - I2S.
+- SPI.
 - I2C.
 - GPIO.
 - Broches déjà soudées.
@@ -334,8 +335,11 @@ Proposition pour une carte ESP32-S3 générique.
 | I2S BCLK | GPIO16 |
 | I2S WS / LRC | GPIO17 |
 | I2S DOUT | GPIO18 |
-| I2C SDA | GPIO8 |
-| I2C SCL | GPIO9 |
+| Écran DC | GPIO9 |
+| Écran CS | GPIO10 |
+| Écran SDA (MOSI) | GPIO11 |
+| Écran SCL (SCK) | GPIO12 |
+| Écran RES | GPIO14 |
 
 Les quatre potentiomètres utilisent ADC1.
 
@@ -368,18 +372,21 @@ Configuration logicielle :
 | SPK+ | Haut-parleur + |
 | SPK- | Haut-parleur - |
 
-### Connexion OLED facultatif
+### Connexion écran GC9A01
 
-| Broche OLED | Connexion |
+| Broche écran | Connexion |
 |---|---|
-| VCC | 3,3 V si compatible |
 | GND | Masse commune |
-| SDA | GPIO8 |
-| SCL | GPIO9 |
+| VCC | 3,3 V |
+| SCL | GPIO12 |
+| SDA | GPIO11 |
+| RES | GPIO14 |
+| DC | GPIO9 |
+| CS | GPIO10 |
+| BLK | 3,3 V |
 
-Contrôleur envisagé : SSD1306.
-
-Format envisagé : 128 × 64 pixels.
+TFT IPS rond 1,28 pouce, 240 × 240 pixels, interface SPI.
+Module annoncé : 38 × 45,5 × 3,2 mm ; zone d'affichage : 32,4 mm.
 
 ## 9. Alimentation
 
@@ -926,7 +933,7 @@ de confirmation précédemment consultés.
 | Interrupteur général | 1 | Achat non confirmé |
 | Condensateur 100 nF | 5 | Achat non confirmé |
 | Condensateur 470 µF | 1 | Achat non confirmé |
-| OLED SSD1306 | 1 | Facultatif |
+| Écran GC9A01 1,28" | 1 | Acheté (lot de 5) |
 | Bouton poussoir | 1 | Facultatif |
 | Fils électriques | Divers | À vérifier |
 | Connecteurs | Divers | À vérifier |
@@ -947,7 +954,6 @@ Mots-clés AliExpress :
 - 18650 battery holder single cell
 - SPST toggle switch
 - Mini rocker power switch
-- SSD1306 OLED I2C 128x64
 - 100nF ceramic capacitor
 - 470uF electrolytic capacitor
 - Prototype PCB board
@@ -1075,7 +1081,7 @@ Dimensions à ajuster après réception des composants.
     |   MODE          +------------------+   |
     |    /            |                  |   |
     |                 |   HAUT-PARLEUR   |   |
-    |   OLED (opt.)   |                  |   |
+    |   ÉCRAN ROND    |                  |   |
     |                 +------------------+   |
     |                                        |
     +----------------------------------------+
@@ -1091,7 +1097,7 @@ Disposition indicative, non validée.
 - Ouverture de l'interrupteur général.
 - Ouverture USB-C.
 - Grille du haut-parleur.
-- Fenêtre OLED facultative.
+- Fenêtre ronde pour l'écran GC9A01.
 - Supports internes des PCB.
 - Logement sécurisé de la batterie.
 - Passage des fils.
@@ -1242,7 +1248,7 @@ Recherches utiles :
 - [ ] Acheter les interrupteurs.
 - [ ] Acheter les condensateurs.
 - [ ] Acheter la visserie et les inserts.
-- [ ] Décider de l'intégration de l'OLED.
+- [x] Choisir l'écran : GC9A01, SPI.
 
 ### Phase 2 — Développement DSP sur Mac
 
@@ -1344,7 +1350,6 @@ Recherches utiles :
 - Plages définitives des oscillateurs XOR.
 - Nécessité du suréchantillonnage.
 - Présence ou non d'un bouton poussoir.
-- Présence ou non de l'écran OLED.
 - Dimensions définitives du boîtier.
 - Disposition et esthétique de la façade.
 - Niveau sonore maximal.
