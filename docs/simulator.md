@@ -54,7 +54,7 @@ Totaux sur toute la durée : `clipped`, `late` (blocs en retard), `frames`.
 Test matériel, à lancer en premier sur la carte câblée :
 
     idf.py -C firmware -B build-hwtest \
-      -D SDKCONFIG=build-hwtest/sdkconfig \
+      -D SDKCONFIG="$PWD/build-hwtest/sdkconfig" \
       -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.hwtest" build flash monitor
 
 | Étape | Attendu | Sinon |
