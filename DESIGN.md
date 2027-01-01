@@ -213,7 +213,7 @@ flowchart LR
     POT[4 potentiomètres] --> MCU
     MODE[Sélecteur de mode] --> MCU
     MCU -->|I2S| AMP
-    AMP --> HP[Haut-parleur 8 ohms]
+    AMP --> HP[Haut-parleur 4 ohms]
     MCU -->|SPI| TFT[Écran GC9A01]
 ```
 
@@ -264,14 +264,19 @@ Cinq modules commandés.
 
 Caractéristiques retenues :
 
-- Impédance : 8 ohms.
+- Impédance : 4 ohms.
 - Puissance nominale : 3 W.
 - Mono.
 - Dimensions à déterminer.
 
 La puissance effectivement disponible sous 5 V
-est de l'ordre de 1,8 W sur 8 ohms, selon le module
+est de l'ordre de 3 W sur 4 ohms, selon le module
 et le niveau de distorsion accepté.
+
+Le logiciel reste loin de cette limite. Calcul au volume
+maximal, avec un gain de 9 dB : environ 0,4 W en sinus et
+0,8 W en signal carré. C'est le double de ce que donnerait
+un haut-parleur de 8 ohms (+3 dB). À mesurer.
 
 ### Attention
 
@@ -936,7 +941,7 @@ Mots-clés AliExpress :
 
 - B100K linear potentiometer panel mount
 - Potentiometer knob 6mm shaft
-- 8 ohm 3W speaker
+- 4 ohm 3W speaker
 - 18650 battery holder single cell
 - SPST toggle switch
 - Mini rocker power switch

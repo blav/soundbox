@@ -64,6 +64,10 @@ GND, VCC, SCL, SDA, RES, DC, CS, BLK.
 | ☐ | GAIN | Libre : 9 dB (relié à Vin : 6 dB, moins fort) |
 | ☐ | + / − | Haut-parleur, **jamais à GND** |
 
+Haut-parleur **4 Ω, 3 W**, un seul : c'est l'impédance minimale de l'ampli, ne pas
+en ajouter un second en parallèle. Avant de souder, mesurer environ 3 à 4 Ω à ses
+bornes. Premier essai à faible volume ; si le son est trop fort, relier GAIN à Vin.
+
 Au plus près de Vin/GND : 470 µF (≥ 10 V, + sur Vin) et 100 nF.
 
 ### Alimentation

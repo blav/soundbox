@@ -42,7 +42,7 @@ et à 4 A sous 9/12 V. Voir [pinout.md](pinout.md), « Courant de charge ».
 
 | Composant | Référence | Qté | Statut |
 |---|---|---:|---|
-| Haut-parleur | 8 Ω, 3 W | 1 | Achat non confirmé |
+| Haut-parleur | **4 Ω**, 3 W | 1 | Valeur confirmée |
 | Interrupteur de mode | SPST | 1 | Achat non confirmé |
 | Interrupteur général | SPST, ≥ 2 A | 1 | Achat non confirmé |
 | Poussoir K (SW6106) | Momentané, normalement ouvert | 1 | Achat non confirmé |

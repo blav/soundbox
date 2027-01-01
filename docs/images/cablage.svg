@@ -256,7 +256,7 @@
 <polyline points="510,659 510,735" fill="none" stroke="#e67e00" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="570,659 570,735" fill="none" stroke="#1f5fd0" stroke-width="3" stroke-linejoin="round"/>
 <path d="M490 735h100v28l30 42h-160l30-42z" fill="#eee" stroke="#333" stroke-width="2"/>
-<text x="540" y="790" font-size="14" text-anchor="middle" fill="#111" font-weight="bold">HP 8 Ω 3 W</text>
+<text x="540" y="790" font-size="14" text-anchor="middle" fill="#111" font-weight="bold">HP 4 Ω 3 W</text>
 <text x="480" y="832" font-size="13" text-anchor="start" fill="#d32626" font-weight="bold">Aucun fil du HP à GND</text>
 <rect x="742" y="742" width="232" height="98" rx="6" fill="#dbe9f7" stroke="#333" stroke-width="2"/>
 <text x="858" y="806" font-size="14" text-anchor="middle" fill="#111" font-weight="bold">Écran GC9A01 (SPI)</text>
