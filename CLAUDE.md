@@ -14,6 +14,7 @@ Two modes: classic waveforms, and XOR of three square oscillators.
 | Simulators, scenario language, hardware test results | `docs/simulator.md` |
 | From a change to the board, CI | `docs/deployment.md` |
 | Wiring, soldering, battery safety | `docs/pinout.md` |
+| Parts, values, purchase status (only list) | `docs/bom.md` |
 
 Skills: `/verify` (all checks), `/sound-change` (sound, controls or screen), `/firmware` (ESP-IDF, QEMU, flash).
 
@@ -31,6 +32,7 @@ Skills: `/verify` (all checks), `/sound-change` (sound, controls or screen), `/f
 - Check a sound change with a scenario and `expect` lines, not by listening. Never use `update-golden`
   to hide an unexpected difference: explain the difference first.
 - A green simulator does not validate the hardware. Say so when a result depends on it.
-- Pins are in `firmware/main/board_config.h` and `docs/pinout.md`: change both.
+- Pins are in `firmware/main/board_config.h`, `docs/pinout.md` and `docs/images/cablage.svg`: change all,
+  then run `node tools/render-wiring.js` to update the PDF.
 - A change of `sb_hal_t` affects four implementations: `hal_esp.c`, `hal_sim.c`, `sim/main.c`, `sim/live.c`.
 - Keep the documents true: update them in the same commit as the code.
