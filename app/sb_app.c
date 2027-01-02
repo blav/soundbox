@@ -39,6 +39,8 @@ void sb_app_init(sb_app_t *a, const sb_hal_t *hal, unsigned oversample) {
   memset(a, 0, sizeof *a);
   a->hal = *hal;
   sb_engine_init(&a->engine, oversample);
+  a->saved_memory = hal->memory_load ? hal->memory_load(hal->ctx) : 0;
+  sb_battery_init(&a->battery, a->saved_memory);
   sb_app_control_step(a);
 }
 
@@ -47,13 +49,17 @@ void sb_app_control_step(sb_app_t *a) {
   a->hal.controls_read(a->hal.ctx, &raw);
   sb_params_t p = sb_controls_update(&a->controls, &raw);
   sb_mailbox_write(&a->mailbox, &p);
-  atomic_store(&a->battery_level, sb_battery_update(&a->battery, raw.battery_mv));
+  atomic_store(&a->battery_level, sb_battery_update(&a->battery, raw.battery_mv, (float)atomic_load(&a->loudness) / 65536));
+  atomic_store(&a->battery_memory, sb_battery_memory(&a->battery));
 }
 
 void sb_app_audio_step(sb_app_t *a) {
   sb_mailbox_read(&a->mailbox, &a->audio_params);
   sb_engine_set_params(&a->engine, &a->audio_params);
   sb_engine_render(&a->engine, a->block, SB_BLOCK);
+  uint64_t squares = 0;
+  for (int i = 0; i < SB_BLOCK; i++) squares += (uint64_t)((int32_t)a->block[i] * a->block[i]);
+  atomic_store(&a->loudness, (unsigned)(squares / SB_BLOCK >> 14));
   uint64_t now = a->hal.now_us(a->hal.ctx);
   if (a->last_write_us) {
     unsigned elapsed = (unsigned)(now - a->last_write_us);
@@ -85,5 +91,13 @@ bool sb_app_display_step(sb_app_t *a) {
   }
   a->shown = s;
   a->drawn = true;
+  return true;
+}
+
+bool sb_app_memory_step(sb_app_t *a) {
+  uint32_t memory = atomic_load(&a->battery_memory);
+  if (!a->hal.memory_save || atomic_load(&a->battery_level) == SB_BATTERY_ABSENT || !sb_battery_worth_saving(a->saved_memory, memory)) return false;
+  a->hal.memory_save(a->hal.ctx, memory);
+  a->saved_memory = memory;
   return true;
 }

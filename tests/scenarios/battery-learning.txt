@@ -1,0 +1,22 @@
+# A cell that gives 2990..4200 mV on this device. Two cycles, with a restart after each
+# charge and each power cut: the learned limits must survive.
+# The voltage stays low for 25 s before each cut: at this speed the 5 s filter would be 67 mV late.
+duration 400
+oversample 1
+noise 15
+set 0 volume 0
+set 0 battery 4200
+ramp 20 85 battery 4200 2990
+reboot 110
+ramp 110 200 battery 2990 4200
+reboot 210
+ramp 220 285 battery 4200 2990
+reboot 320
+set 320 battery 3100
+shot 325 empty
+set 350 battery 4150
+shot 399 full
+expect empty 0 400 2980 3030
+expect full 0 400 4150 4210
+expect battery 0 400 4 4
+expect saves 0 400 20 90

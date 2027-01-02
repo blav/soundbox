@@ -108,6 +108,9 @@ static void display_push(void *ctx, int y, int rows, const uint16_t *px) {
 }
 
 sb_hal_t hal_esp_init(void) {
+#if !CONFIG_IDF_TARGET_LINUX
+  memory_nvs_init(); // before the audio, as in hal_esp.c: the first start erases flash pages
+#endif
   return (sb_hal_t){.audio_write = audio_write, .controls_read = controls_read, .display_push = display_push, .now_us = now_us};
 }
 
@@ -130,6 +133,14 @@ void hal_sim_report(void) {
   }
   failures += check(atomic_load(&frames) >= 5, "screen frames", atomic_load(&frames));
   failures += check(atomic_load(&bad_frames) == 0, "wrong screen frames", atomic_load(&bad_frames));
+#if !CONFIG_IDF_TARGET_LINUX
+  // The real flash storage, in the emulated flash memory. Several saves, while the sound plays.
+  for (uint32_t i = 1; i <= 20; i++) {
+    memory_nvs_save(NULL, i);
+    vTaskDelay(pdMS_TO_TICKS(20));
+  }
+  failures += check(memory_nvs_load(NULL) == 20, "flash storage", memory_nvs_load(NULL));
+#endif
 #if CONFIG_IDF_TARGET_LINUX
   // A loaded PC can miss a deadline: this is only information.
   printf("info underruns: %u\n", atomic_load(&underruns));

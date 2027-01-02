@@ -7,7 +7,7 @@ Ce document décrit le code existant. En cas d'écart avec DESIGN.md
 
 Tout ce qui peut se tromper sans matériel est portable et testé sur PC.
 Une seule frontière sépare ce code du matériel : `app/include/sb_hal.h`,
-quatre fonctions.
+quatre fonctions, et deux facultatives pour la mémoire flash.
 
 ```mermaid
 flowchart TD
@@ -43,6 +43,9 @@ flowchart TD
 `controls_read` donne aussi la tension de la cellule. `sb_battery_update` la
 filtre sur 5 s et donne un niveau de 0 à 4, avec hystérésis de 60 mV.
 
+Les seuils partagent en cinq l'intervalle entre « vide » et « plein ». Avec les
+valeurs de départ (3,1 V et 4,1 V) :
+
 | Tension filtrée | Symbole |
 |---|---|
 | ≥ 3,9 V | Vert, 4 barres |
@@ -52,7 +55,23 @@ filtre sur 5 s et donne un niveau de 0 à 4, avec hystérésis de 60 mV.
 | < 3,3 V | Rouge vide, clignote à 1 Hz |
 | < 2,5 V | Aucun : pas de batterie ou mesure non câblée |
 
-Seuils provisoires, à régler sur la batterie réelle (`app/sb_battery.c`).
+### Apprentissage des limites
+
+La jauge s'adapte à la cellule, à l'erreur de mesure et au vieillissement :
+
+- Une tension hors des limites connues les élargit aussitôt.
+- À la fin d'une décharge ou d'une charge complète, la limite se rapproche d'un
+  quart de l'écart. Une variation de 100 mV en sens inverse marque cette fin.
+- Une charge arrêtée sous 4,0 V ou une recharge au-dessus de 3,25 V n'apprend rien.
+- Limites de sécurité : vide de 2,90 à 3,25 V, plein de 4,00 à 4,25 V.
+- La chute de tension due au son est compensée (60 mV au plus, `DROP_MV`,
+  estimation à régler sur l'appareil).
+
+Un seul mot de 32 bits contient tout : il passe d'une tâche à l'autre et va en
+mémoire flash (NVS) en une fois. Écriture par le superviseur, au plus toutes les
+10 s et environ 30 fois par cycle. Une écriture peut arrêter brièvement les deux
+cœurs : un clic rare est possible, à vérifier sur la carte.
+
 L'ESP32 ne sait pas si la batterie charge : le niveau est alors surestimé. La
 charge se lit sur les LED du SW6106, par la fenêtre du boîtier, même éteint.
 
@@ -63,7 +82,7 @@ charge se lit sur les LED du SW6106, par la fenêtre du boîtier, même éteint.
 | audio | 1 | 20 | Bloc de 240 échantillons (5 ms), cadencé par l'I2S |
 | control | 0 | 10 | 10 ms |
 | display | 0 | 3 | 50 ms, par bandes de 20 lignes |
-| supervisor (`app_main`) | 0 | 1 | Statistiques toutes les 10 s |
+| supervisor (`app_main`) | 0 | 1 | Statistiques et sauvegarde de la jauge toutes les 10 s |
 
 File DMA audio : 4 blocs, soit 20 ms.
 
