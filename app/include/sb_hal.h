@@ -21,4 +21,7 @@ typedef struct {
   // RGB565, native byte order. The buffer is free again on return.
   void (*display_push)(void *ctx, int y, int rows, const uint16_t *pixels);
   uint64_t (*now_us)(void *ctx);
+  // One word that survives a power cut; 0 if nothing was saved. Optional: both can be NULL.
+  uint32_t (*memory_load)(void *ctx);
+  void (*memory_save)(void *ctx, uint32_t word);
 } sb_hal_t;

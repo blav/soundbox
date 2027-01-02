@@ -57,5 +57,9 @@ Depuis l'ordinateur relié à la carte, jamais depuis une session cloud.
 
 ## 5. Revenir en arrière
 
-Extraire le dernier commit valide et recharger. Aucune donnée n'est
-enregistrée dans la carte.
+Extraire le dernier commit valide et recharger.
+
+La carte n'enregistre que les limites apprises de la batterie. Après un
+changement de cellule, les effacer puis recharger l'application :
+
+    idf.py -C firmware erase-flash flash

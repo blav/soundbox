@@ -120,10 +120,12 @@ static void init_display(void) {
 }
 
 sb_hal_t hal_esp_init(void) {
+  memory_nvs_init();
   init_controls();
   init_display();
   init_audio();
-  return (sb_hal_t){.audio_write = audio_write, .controls_read = controls_read, .display_push = display_push, .now_us = now_us};
+  return (sb_hal_t){.audio_write = audio_write, .controls_read = controls_read, .display_push = display_push, .now_us = now_us,
+                    .memory_load = memory_nvs_load, .memory_save = memory_nvs_save};
 }
 
 unsigned hal_esp_underruns(void) { return atomic_load(&underruns); }

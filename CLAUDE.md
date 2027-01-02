@@ -35,4 +35,5 @@ Skills: `/verify` (all checks), `/sound-change` (sound, controls or screen), `/f
 - Pins are in `firmware/main/board_config.h`, `docs/pinout.md` and `docs/images/cablage.svg`: change all,
   then run `node tools/render-wiring.js` to update the PDF.
 - A change of `sb_hal_t` affects four implementations: `hal_esp.c`, `hal_sim.c`, `sim/main.c`, `sim/live.c`.
+- Flash memory: only the supervisor task writes, rarely. A write stops both cores and can disturb the sound.
 - Keep the documents true: update them in the same commit as the code.

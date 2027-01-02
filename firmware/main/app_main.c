@@ -61,7 +61,8 @@ void app_main(void) {
   hal_sim_report();
 #endif
   for (;;) { // supervisor
-    vTaskDelay(pdMS_TO_TICKS(10000));
+    vTaskDelay(pdMS_TO_TICKS(SB_MEMORY_PERIOD_MS));
+    sb_app_memory_step(&app); // lowest priority: a flash write can stop both cores for a short time
     ESP_LOGI("soundbox", "render max %u us of %u, late %u, underruns %u, free heap %u",
              atomic_load(&app.max_render_us), SB_BLOCK * 1000000u / SB_SAMPLE_RATE, atomic_load(&app.late_blocks),
              hal_esp_underruns(), (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));

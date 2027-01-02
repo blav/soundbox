@@ -38,6 +38,7 @@ Une instruction par ligne, temps en secondes, `#` pour un commentaire.
 | `bounce MS` | Rebonds de l'interrupteur de mode |
 | `stall T MS` | Calcul d'un bloc audio retardé |
 | `seed N` | Graine du bruit |
+| `reboot T` | Coupure et redémarrage, mémoire flash conservée ; par ordre de temps |
 | `expect MESURE T0 T1 MIN MAX` | Vérification |
 
 `hz` est converti selon le mode actif à cette ligne du fichier. En mode
@@ -46,7 +47,8 @@ Une instruction par ligne, temps en secondes, `#` pour un commentaire.
 Mesures : `peak`, `rms`, `dc`, `step` (plus grand saut entre deux
 échantillons : clics), `freq` (Hz), `centroid` (brillance, Hz), `alias` (dB).
 Totaux sur toute la durée : `clipped`, `late` (blocs en retard), `frames`,
-`battery` (niveau final, -1 à 4).
+`battery` (niveau final, -1 à 4), `empty` et `full` (limites apprises, mV),
+`saves` (écritures en mémoire flash).
 
 ## Firmware
 
@@ -65,7 +67,7 @@ Test matériel, à lancer en premier sur la carte câblée :
 | `screen` | Rouge, vert, bleu, puis carré blanc en haut à gauche et rouge en haut à droite | Ordre des couleurs, inversion ou miroir dans `init_display()` ; image instable : réduire `BOARD_LCD_HZ` |
 | `audio` | Sinus 440 Hz faible et propre, 2 s | Câblage BCLK, LRC, DIN |
 | `controls` | Sous 120 et au-dessus de 3900 aux butées, bruit ± 15 au plus | `RAW_LO`, `RAW_HI`, `DEADBAND` dans `app/sb_controls.c` |
-| `battery` (même ligne) | Tension du multimètre à ± 50 mV | Pont de résistances, puis seuils dans `app/sb_battery.c` |
+| `battery` (même ligne) | Tension du multimètre à ± 50 mV | Pont de résistances, puis `DROP_MV` dans `app/sb_battery.c` |
 
 Ensuite, l'application affiche toutes les 10 s le temps de calcul maximal,
 les blocs en retard et les sous-alimentations audio (`underruns`).

@@ -29,13 +29,15 @@ typedef struct {
   stall_t stall[MAX_ITEMS];
   shot_t shot[MAX_ITEMS];
   expect_t expect[MAX_ITEMS];
-  int moves, stalls, shots, expects;
+  double reboot[MAX_ITEMS];
+  int moves, stalls, shots, expects, reboots;
   // simulated hardware
   uint64_t clock_us, pending_us;
   int16_t *audio;
   size_t samples, capacity;
   uint16_t screen[SB_LCD_SIZE * SB_LCD_SIZE];
-  unsigned frames;
+  unsigned frames, saves;
+  uint32_t memory;
 } sim_t;
 
 static sim_t sim;
@@ -82,6 +84,17 @@ static void fake_audio(void *ctx, const int16_t *x, size_t n) {
 static void fake_display(void *ctx, int y, int rows, const uint16_t *px) {
   (void)ctx;
   memcpy(sim.screen + y * SB_LCD_SIZE, px, (size_t)rows * SB_LCD_SIZE * sizeof *px);
+}
+
+static uint32_t fake_load(void *ctx) {
+  (void)ctx;
+  return sim.memory;
+}
+
+static void fake_save(void *ctx, uint32_t word) {
+  (void)ctx;
+  sim.memory = word;
+  sim.saves++;
 }
 
 static uint64_t fake_now(void *ctx) {
@@ -139,7 +152,7 @@ static void parse(const char *path) {
     text[strcspn(text, "#")] = 0;
     int n = sscanf(text, "%31s %31s %31s %31s %31s %31s %31s", w[0], w[1], w[2], w[3], w[4], w[5], w[6]);
     if (n <= 0) continue;
-    if (sim.moves == MAX_ITEMS || sim.stalls == MAX_ITEMS || sim.shots == MAX_ITEMS || sim.expects == MAX_ITEMS)
+    if (sim.moves == MAX_ITEMS || sim.stalls == MAX_ITEMS || sim.shots == MAX_ITEMS || sim.expects == MAX_ITEMS || sim.reboots == MAX_ITEMS)
       fail(path, line, "too many lines");
 #define IS(keyword, count) (!strcmp(w[0], keyword) && n == (count) + 1)
     if (IS("duration", 1)) sim.duration = atof(w[1]);
@@ -149,6 +162,7 @@ static void parse(const char *path) {
     else if (IS("bounce", 1)) sim.bounce_ms = atof(w[1]);
     else if (IS("oversample", 1)) sim.oversample = (unsigned)atoi(w[1]);
     else if (IS("stall", 2)) sim.stall[sim.stalls++] = (stall_t){atof(w[1]), atof(w[2])};
+    else if (IS("reboot", 1)) sim.reboot[sim.reboots++] = atof(w[1]);
     else if (IS("shot", 2)) {
       shot_t *s = &sim.shot[sim.shots++];
       s->t = atof(w[1]);
@@ -185,6 +199,9 @@ static bool measure(const expect_t *x, double *v) {
   if (!strcmp(x->metric, "late")) return *v = atomic_load(&app.late_blocks), true;
   if (!strcmp(x->metric, "frames")) return *v = sim.frames, true;
   if (!strcmp(x->metric, "battery")) return *v = atomic_load(&app.battery_level), true; // at the end
+  if (!strcmp(x->metric, "empty")) return *v = app.battery.empty_mv, true;               // learned limits, at the end
+  if (!strcmp(x->metric, "full")) return *v = app.battery.full_mv, true;
+  if (!strcmp(x->metric, "saves")) return *v = sim.saves, true;
   return false;
 }
 
@@ -219,13 +236,15 @@ static int run(const char *path, const char *out, const char *golden, bool updat
   sim.audio = malloc((sim.capacity + 1) * sizeof *sim.audio);
   if (!sim.audio) abort();
   printf("%s\n", sim.name);
-  const sb_hal_t hal = {.audio_write = fake_audio, .controls_read = fake_controls, .display_push = fake_display, .now_us = fake_now};
+  const sb_hal_t hal = {.audio_write = fake_audio, .controls_read = fake_controls, .display_push = fake_display, .now_us = fake_now, .memory_load = fake_load, .memory_save = fake_save};
   sb_app_init(&app, &hal, sim.oversample);
 
-  int failures = 0, shot = 0;
+  int failures = 0, shot = 0, reboot = 0;
   char file[512], reference[512], suffix[64];
   for (unsigned block = 0; sim.samples < sim.capacity; block++) {
     double t = sim_time(), block_s = (double)SB_BLOCK / SB_SAMPLE_RATE;
+    if (reboot < sim.reboots && sim.reboot[reboot] <= t) sb_app_init(&app, &hal, sim.oversample), reboot++; // in time order
+    if (block && block % (SB_MEMORY_PERIOD_MS / 5) == 0) sb_app_memory_step(&app);
     if (block && block % (SB_CONTROL_PERIOD_MS / 5) == 0) sb_app_control_step(&app);
     if (block % (SB_DISPLAY_PERIOD_MS / 5) == 0) sim.frames += sb_app_display_step(&app);
     for (; shot < sim.shots && sim.shot[shot].t <= t; shot++) { // shots must be in time order
