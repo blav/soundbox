@@ -169,7 +169,7 @@ Pour chaque cellule :
 1. Aspect : gaine intacte, aucune bosse, fuite, rouille ou trace de soudure.
 2. Tension à réception : 3,3 à 3,8 V (première cellule mesurée : 3,6 V). Sous
    2,5 V : ne pas utiliser.
-3. Masse : environ 45 à 48 g. Nettement moins : contrefaçon probable.
+3. Masse : environ 45 à 48 g (première cellule : 47 g). Nettement moins : contrefaçon probable.
 4. Chargeur de test avec mesure : charge à 1 A ou moins, jusqu'à 4,2 V, sur une
    surface ininflammable et sous surveillance. Tiède au plus.
 5. Décharge à 0,5–1 A jusqu'à 2,8 V : au moins 2700 mAh. Autour de 2000 à

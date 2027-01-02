@@ -6,7 +6,7 @@ Batterie rechargeable, avec niveau affiché.
 
 - **Mode onde** : sinus, triangle, scie, carré, avec passage continu et vibrato.
 - **Mode XOR** : trois oscillateurs carrés combinés par XOR, pour retrouver les
-  sons d'un montage électronique d'enfance (hélicoptère, moteur, robot).
+  sons d'un ancien montage électronique (hélicoptère, moteur, robot).
 
 ## Essayer sans matériel
 

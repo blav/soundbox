@@ -7,14 +7,14 @@ Statut : conception et approvisionnement
 ## 1. Objectif du projet
 
 Construire un petit synthétiseur numérique autonome, ludique
-et pédagogique, destiné principalement à Anna (7 ans).
+et pédagogique, destiné à un enfant.
 
 L'appareil doit permettre d'expérimenter la synthèse sonore
 et de produire des sons variés en manipulant directement
 des commandes physiques.
 
-Le projet s'inspire notamment d'un montage électronique
-réalisé durant mon enfance, dans lequel trois oscillateurs
+Le projet s'inspire notamment d'un ancien montage
+électronique, dans lequel trois oscillateurs
 à signaux carrés étaient combinés par des portes XOR,
 produisant des textures sonores complexes : hélicoptères,
 marteaux-piqueurs, vibrations et sons métalliques.
@@ -868,14 +868,12 @@ Aucune date de livraison ferme connue.
 - Quantité : 4.
 - Prix total : 37,81 €.
 - Prix unitaire moyen : 9,45 €.
-- Commande : 3078958546777129.
 
 ### 13.2. Modules SW6106
 
 - Quantité : 3.
 - Prix total : 20,37 €.
 - Prix unitaire : 6,79 €.
-- Commande : 3078958546757129.
 
 ### 13.3. Modules de protection 1S
 
@@ -883,14 +881,12 @@ Aucune date de livraison ferme connue.
 - Quantité : 1 lot.
 - Nombre de modules dans le lot à confirmer.
 - Prix total : 9,19 €.
-- Commande : 3078958546737129.
 
 ### 13.4. Amplificateurs MAX98357A
 
 - Quantité : 5.
 - Prix total : 11,19 €.
 - Prix unitaire moyen : 2,24 €.
-- Commande : 3078958546717129.
 
 ### 13.5. Batteries lithium-ion
 
@@ -898,20 +894,17 @@ Aucune date de livraison ferme connue.
 - Quantité : 10.
 - Prix total : 23,34 €.
 - Prix unitaire moyen : 2,33 €.
-- Commande : 3078958546677129.
 - Référence exacte et authenticité à confirmer.
 
 ### 13.6. Flux de soudure à la colophane
 
 - Quantité : 90 g.
 - Prix total : 8,48 €.
-- Commande : 3078958546697129.
 
 ### 13.7. Flux YF-RMA-223
 
 - Quantité : 100 cc.
 - Prix total : 13,99 €.
-- Commande : 3078958546657129.
 
 ### Récapitulatif financier
 
@@ -925,9 +918,6 @@ Aucune date de livraison ferme connue.
 | Flux colophane | 90 g | 8,48 € |
 | Flux RMA-223 | 100 cc | 13,99 € |
 | TOTAL | | 124,37 € |
-
-Ces données proviennent du récapitulatif des e-mails
-de confirmation précédemment consultés.
 
 ## 14. Nomenclature par appareil
 
@@ -992,12 +982,6 @@ Budget indicatif : 20 à 30 € pour un assortiment.
 ### Bambu Lab A1 Combo
 
 Imprimante commandée le 13 décembre 2026.
-
-Fournisseur : Atome3D.
-
-Commande : A3D-219978.
-
-Transporteur : TNT.
 
 Caractéristiques :
 
@@ -1311,7 +1295,7 @@ Recherches utiles :
 - [ ] Tester le fonctionnement prolongé.
 - [ ] Vérifier la recharge.
 - [ ] Vérifier la sécurité pour les enfants.
-- [ ] Faire tester l'appareil par Anna.
+- [ ] Faire tester l'appareil par un enfant, avec un adulte.
 
 ## 21. Décisions et points ouverts
 

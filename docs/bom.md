@@ -2,8 +2,8 @@
 
 Quantités pour **un appareil**. Les repères de câblage sont dans
 [pinout.md](pinout.md). Prix unitaires : commandes de décembre 2026
-([DESIGN.md](../DESIGN.md), section 13) ou, avec *, prix affiché sur la
-capture de l'annonce. « — » : inconnu.
+([DESIGN.md](../DESIGN.md), section 13) ou, avec *, prix affiché dans
+l'annonce. « — » : inconnu.
 
 ## 1. Modules
 
