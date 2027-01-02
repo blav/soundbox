@@ -2,6 +2,7 @@
 
 Petit synthétiseur autonome pour enfant, construit autour d'un ESP32-S3.
 Quatre potentiomètres, un sélecteur de mode, un écran rond et un haut-parleur.
+Batterie rechargeable, avec niveau affiché.
 
 - **Mode onde** : sinus, triangle, scie, carré, avec passage continu et vibrato.
 - **Mode XOR** : trois oscillateurs carrés combinés par XOR, pour retrouver les

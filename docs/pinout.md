@@ -26,6 +26,7 @@ USB en bas). « N° » = position depuis l'antenne.
 | ☐ | 9 | GPIO16 | MAX98357A **BCLK** | turquoise |
 | ☐ | 10 | GPIO17 | MAX98357A **LRC** | rose |
 | ☐ | 11 | GPIO18 | MAX98357A **DIN** | marron |
+| ☐ | 12 | GPIO8 | Milieu du pont de mesure de la batterie | bleu foncé |
 | ☐ | 15 | GPIO9 | Écran DC | indigo |
 | ☐ | 16 | GPIO10 | Écran CS | mauve |
 | ☐ | 17 | GPIO11 | Écran SDA (MOSI) | vert clair |
@@ -46,7 +47,7 @@ USB en bas). « N° » = position depuis l'antenne.
 Écran vu de face, barrette en haut, de gauche à droite :
 GND, VCC, SCL, SDA, RES, DC, CS, BLK.
 
-- C'est du **SPI**, malgré les noms SCL/SDA. GPIO8 devient libre.
+- C'est du **SPI**, malgré les noms SCL/SDA.
 - Alimenter en **3,3 V**, pas en 5 V, pour garder les niveaux de l'ESP32.
 - BLK (rétroéclairage) sur 3,3 V : allumé en permanence. Ne pas le piloter
   directement par un GPIO sans connaître son circuit sur le module.
@@ -69,6 +70,24 @@ en ajouter un second en parallèle. Avant de souder, mesurer environ 3 à 4 Ω �
 bornes. Premier essai à faible volume ; si le son est trop fort, relier GAIN à Vin.
 
 Au plus près de Vin/GND : 470 µF (≥ 10 V, + sur Vin) et 100 nF.
+
+### Mesure de la batterie
+
+    SW6106 B+ ---[100 kΩ]---+---[100 kΩ]--- GND
+                            |
+                            +--- GPIO8
+                            |
+                          100 nF
+                            |
+                           GND
+
+- Résistances à 1 %. La tension sur GPIO8 est la moitié de celle de la cellule,
+  2,1 V au plus. **Jamais B+ directement sur un GPIO.**
+- Prendre B+ côté SW6106 (P+ du BMS), pas sur la cellule.
+- Cellule retirée, vérifier au multimètre que B− du SW6106 et GND de la fiche
+  USB-A sont reliés.
+- Avant de brancher GPIO8 : mesurer 1,5 à 2,1 V au milieu du pont, cellule en place.
+- Le pont consomme en permanence environ 0,02 à 0,04 mA, sans effet notable.
 
 ### Alimentation
 

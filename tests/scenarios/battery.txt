@@ -1,0 +1,16 @@
+# Discharge from full to almost empty, with ADC noise. Each colour of the symbol, then the blinking.
+duration 42
+oversample 1
+noise 15
+set 0 volume 0.3
+set 0 a 220hz
+set 0 battery 4100
+set 2 battery 3600
+set 20 battery 3100
+shot 1 full
+shot 19 medium
+shot 23 low
+shot 41.1 empty-on
+shot 41.6 empty-off
+expect battery 0 42 0 0
+expect peak 1 42 0.02 0.05

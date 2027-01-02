@@ -20,7 +20,7 @@ FetchContent_MakeAvailable(unity)
 target_compile_definitions(unity PUBLIC UNITY_INCLUDE_DOUBLE)
 add_compile_options(-Wall -Wextra -Wshadow -Werror)
 
-add_library(soundbox dsp/sb_engine.c app/sb_app.c app/sb_controls.c app/sb_ui.c)
+add_library(soundbox dsp/sb_engine.c app/sb_app.c app/sb_battery.c app/sb_controls.c app/sb_ui.c)
 target_include_directories(soundbox PUBLIC dsp/include app/include)
 target_link_libraries(soundbox PUBLIC m)
 # The ESP32-S3 has no double-precision FPU.

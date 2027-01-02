@@ -67,8 +67,8 @@ static void controls(const sb_hal_t *hal) {
       }
       vTaskDelay(pdMS_TO_TICKS(10));
     }
-    printf("volume %4u +-%2u | A %4u +-%2u | B %4u +-%2u | C %4u +-%2u | mode %s\n", raw.pot[0], (hi[0] - lo[0]) / 2, raw.pot[1],
-           (hi[1] - lo[1]) / 2, raw.pot[2], (hi[2] - lo[2]) / 2, raw.pot[3], (hi[3] - lo[3]) / 2, raw.mode_closed ? "xor" : "wave");
+    printf("volume %4u +-%2u | A %4u +-%2u | B %4u +-%2u | C %4u +-%2u | mode %s | battery %u mV\n", raw.pot[0], (hi[0] - lo[0]) / 2, raw.pot[1],
+           (hi[1] - lo[1]) / 2, raw.pot[2], (hi[2] - lo[2]) / 2, raw.pot[3], (hi[3] - lo[3]) / 2, raw.mode_closed ? "xor" : "wave", raw.battery_mv);
   }
 }
 

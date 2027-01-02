@@ -59,7 +59,7 @@
 <text x="1236" y="455" font-size="13" text-anchor="end" fill="#999">37</text>
 <circle cx="1062" cy="480" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="480" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
-<text x="1074" y="485" font-size="13" text-anchor="start" fill="#999">8</text>
+<text x="1074" y="485" font-size="13" text-anchor="start" fill="#111" font-weight="bold">8</text>
 <text x="1236" y="485" font-size="13" text-anchor="end" fill="#999">36</text>
 <circle cx="1062" cy="510" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <circle cx="1248" cy="510" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -385,7 +385,7 @@
 <text x="1302" y="318" font-size="13" text-anchor="start" fill="#111">    pas dans l’ordre de l’ESP32.</text>
 <text x="1302" y="338" font-size="13" text-anchor="start" fill="#111">7. Charge = 2,5 A en 5 V, 4 A en 9/12 V.</text>
 <text x="1302" y="358" font-size="13" text-anchor="start" fill="#111">    Cellule non qualifiée : NE PAS charger.</text>
-<rect x="1290" y="530" width="295" height="330" rx="6" fill="#f8f8f8" stroke="#888" stroke-width="2"/>
+<rect x="1290" y="530" width="295" height="349" rx="6" fill="#f8f8f8" stroke="#888" stroke-width="2"/>
 <text x="1302" y="553" font-size="13" text-anchor="start" fill="#111" font-weight="bold">COULEURS DES FILS</text>
 <polyline points="1304,574 1340,574" fill="none" stroke="#d32626" stroke-width="5" stroke-linejoin="round"/>
 <text x="1350" y="579" font-size="13" text-anchor="start" fill="#111">+5 V / +3,3 V / + batterie</text>
@@ -419,4 +419,31 @@
 <text x="1350" y="845" font-size="13" text-anchor="start" fill="#111">GPIO14 écran RES</text>
 <text x="1302" y="1070" font-size="13" text-anchor="start" fill="#d32626" font-weight="bold">Non validé sur le matériel reçu.</text>
 <text x="1302" y="1090" font-size="13" text-anchor="start" fill="#111">Voir docs/pinout.md pour les contrôles.</text>
+<polyline points="745,480 780,480" fill="none" stroke="#d32626" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="820,480 1062,480" fill="none" stroke="#14507a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="780" y="473" width="40" height="14" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="800" y="466" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">100 kΩ</text>
+<text x="740" y="477" font-size="12" text-anchor="end" fill="#d32626" font-weight="bold">vers B+</text>
+<text x="740" y="492" font-size="12" text-anchor="end" fill="#d32626" font-weight="bold">du SW6106</text>
+<polyline points="860,480 860,495" fill="none" stroke="#14507a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="853" y="495" width="14" height="28" fill="#fff" stroke="#333" stroke-width="2"/>
+<polyline points="860,523 860,540 985,540" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="848" y="514" font-size="12" text-anchor="end" fill="#111" font-weight="bold">100 kΩ</text>
+<polyline points="930,480 930,505" fill="none" stroke="#14507a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="919,505 941,505" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="919,513 941,513" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="930,513 930,540" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
+<text x="924" y="530" font-size="11" text-anchor="end" fill="#111" font-weight="bold">100 nF</text>
+<circle cx="860" cy="480" r="5" fill="#14507a"/>
+<circle cx="930" cy="480" r="5" fill="#14507a"/>
+<circle cx="930" cy="540" r="5" fill="#222222"/>
+<circle cx="985" cy="540" r="5" fill="#222222"/>
+<text x="1040" y="475" font-size="12" text-anchor="end" fill="#111">batterie</text>
+<polyline points="440,990 440,965" fill="none" stroke="#d32626" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="440" cy="990" r="5" fill="#d32626"/>
+<text x="415" y="958" font-size="12" text-anchor="start" fill="#d32626" font-weight="bold">vers GPIO8 (100 kΩ)</text>
+<text x="690" y="1035" font-size="11" text-anchor="middle" fill="#111">LED visibles par</text>
+<text x="690" y="1048" font-size="11" text-anchor="middle" fill="#111">la fenêtre du boîtier</text>
+<polyline points="1304,859 1340,859" fill="none" stroke="#14507a" stroke-width="5" stroke-linejoin="round"/>
+<text x="1350" y="864" font-size="13" text-anchor="start" fill="#111">GPIO8 batterie</text>
 </svg>

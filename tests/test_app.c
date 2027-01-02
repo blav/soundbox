@@ -90,13 +90,60 @@ static void screen_strips_match_the_full_image(void) {
   static uint16_t full[SB_LCD_SIZE * SB_LCD_SIZE], strip[SB_LCD_SIZE * SB_STRIP_ROWS];
   const float ends[] = {0, 0.37f, 1};
   for (int i = 0; i < 6; i++) {
-    sb_params_t p = {ends[i % 3], ends[i % 3], ends[i % 3], ends[i % 3], i < 3 ? SB_MODE_WAVE : SB_MODE_XOR};
+    sb_screen_t p = {{ends[i % 3], ends[i % 3], ends[i % 3], ends[i % 3], i < 3 ? SB_MODE_WAVE : SB_MODE_XOR}, i - 1, true};
     sb_ui_render(&p, 0, SB_LCD_SIZE, full);
     for (int y = 0; y < SB_LCD_SIZE; y += SB_STRIP_ROWS) {
       sb_ui_render(&p, y, SB_STRIP_ROWS, strip);
       TEST_ASSERT_EQUAL_MEMORY(full + y * SB_LCD_SIZE, strip, sizeof strip);
     }
   }
+}
+
+static int battery_after(sb_battery_t *b, uint16_t mv, int steps) {
+  int level = SB_BATTERY_ABSENT;
+  for (int i = 0; i < steps; i++) level = sb_battery_update(b, mv);
+  return level;
+}
+
+static void battery_level_follows_the_voltage(void) {
+  const struct { uint16_t mv; int level; } expected[] = {{0, SB_BATTERY_ABSENT}, {2400, SB_BATTERY_ABSENT}, {3000, 0}, {3299, 0}, {3300, 1},
+                                                         {3600, 2}, {3800, 3}, {4200, 4}};
+  for (size_t i = 0; i < sizeof expected / sizeof *expected; i++) {
+    sb_battery_t b = {0};
+    TEST_ASSERT_EQUAL(expected[i].level, sb_battery_update(&b, expected[i].mv)); // known at the first reading
+  }
+}
+
+static void battery_level_ignores_short_drops_and_does_not_oscillate(void) {
+  sb_battery_t b = {0};
+  TEST_ASSERT_EQUAL(3, battery_after(&b, 3750, 100));
+  TEST_ASSERT_EQUAL(3, battery_after(&b, 3500, 50));  // 0.5 s of loud sound
+  TEST_ASSERT_EQUAL(2, battery_after(&b, 3650, 3000));
+  TEST_ASSERT_EQUAL(2, battery_after(&b, 3740, 3000)); // recovers a little: no change
+  TEST_ASSERT_EQUAL(3, battery_after(&b, 3800, 3000)); // charged
+}
+
+static int pushed_rows;
+static uint16_t hal_battery_mv;
+static void count_push(void *ctx, int y, int rows, const uint16_t *px) { (void)ctx, (void)y, (void)px, pushed_rows += rows; }
+static void fixed_controls(void *ctx, sb_raw_controls_t *out) {
+  (void)ctx;
+  *out = (sb_raw_controls_t){.pot = {2000, 2000, 2000, 2000}, .battery_mv = hal_battery_mv};
+}
+
+static int rows_in_two_seconds(uint16_t battery_mv) {
+  static sb_app_t app;
+  hal_battery_mv = battery_mv;
+  sb_app_init(&app, &(sb_hal_t){.controls_read = fixed_controls, .display_push = count_push}, 1);
+  sb_app_display_step(&app);
+  pushed_rows = 0;
+  for (int i = 0; i < 2000 / SB_DISPLAY_PERIOD_MS; i++) sb_app_display_step(&app);
+  return pushed_rows;
+}
+
+static void only_an_empty_battery_blinks_and_it_redraws_one_strip(void) {
+  TEST_ASSERT_EQUAL(0, rows_in_two_seconds(3800));
+  TEST_ASSERT_EQUAL(4 * SB_STRIP_ROWS, rows_in_two_seconds(3200)); // 1 Hz: four changes in 2 s
 }
 
 int main(void) {
@@ -109,5 +156,8 @@ int main(void) {
   RUN_TEST(mailbox_never_gives_a_mixed_snapshot);
   RUN_TEST(mailbox_reader_does_not_wait_for_an_interrupted_writer);
   RUN_TEST(screen_strips_match_the_full_image);
+  RUN_TEST(battery_level_follows_the_voltage);
+  RUN_TEST(battery_level_ignores_short_drops_and_does_not_oscillate);
+  RUN_TEST(only_an_empty_battery_blinks_and_it_redraws_one_strip);
   return UNITY_END();
 }

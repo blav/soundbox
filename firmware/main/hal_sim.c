@@ -89,6 +89,7 @@ static void controls_read(void *ctx, sb_raw_controls_t *out) {
   unsigned s = atomic_load(&step_index);
   const step_t *step = &STEP[s < STEPS ? s : STEPS - 1];
   out->mode_closed = step->toggle ? atomic_load(&played) / (SB_SAMPLE_RATE / 20) % 2 : step->xor;
+  out->battery_mv = 3200; // almost empty: the symbol blinks during the whole test
   out->pot[SB_POT_VOLUME] = (uint16_t)(step->volume * SB_ADC_MAX);
   out->pot[SB_POT_A] = sb_controls_raw_for(sb_hz_to_position(SB_WAVE_A, step->a_hz));
   out->pot[SB_POT_B] = step->xor ? 2000 : 0;

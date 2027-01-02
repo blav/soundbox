@@ -1,4 +1,5 @@
-// Interactive simulator: drag the knobs, Space or a click on the switch changes the mode.
+// Interactive simulator: drag the knobs, Space or a click on the switch changes the mode,
+// the up and down arrows change the battery voltage.
 #include <SDL.h>
 #include <math.h>
 #include <stdlib.h>
@@ -12,15 +13,17 @@ static const SDL_Color COLOR[4] = {{255, 140, 0, 255}, {50, 205, 90, 255}, {60, 
 static struct {
   float knob[SB_POT_COUNT];
   bool mode;
+  int battery_mv;
   SDL_AudioDeviceID audio;
   SDL_Texture *screen;
-} ui = {.knob = {0.6f, 0.5f, 0.5f, 0.3f}};
+} ui = {.knob = {0.6f, 0.5f, 0.5f, 0.3f}, .battery_mv = 3950};
 static sb_app_t app;
 
 static void live_controls(void *ctx, sb_raw_controls_t *out) {
   (void)ctx;
   for (int i = 0; i < SB_POT_COUNT; i++) out->pot[i] = (uint16_t)lrintf(ui.knob[i] * SB_ADC_MAX);
   out->mode_closed = ui.mode;
+  out->battery_mv = (uint16_t)ui.battery_mv;
 }
 static void live_audio(void *ctx, const int16_t *x, size_t n) {
   (void)ctx;
@@ -80,6 +83,8 @@ int main(int argc, char **argv) {
     for (SDL_Event e; SDL_PollEvent(&e);) {
       if (e.type == SDL_QUIT) running = false;
       if (e.type == SDL_KEYDOWN && !e.key.repeat && e.key.keysym.sym == SDLK_SPACE) ui.mode = !ui.mode;
+      if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_UP && ui.battery_mv < 4200) ui.battery_mv += 50;
+      if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_DOWN && ui.battery_mv > 3000) ui.battery_mv -= 50;
       if (e.type == SDL_MOUSEBUTTONUP) drag = -1;
       if (e.type == SDL_MOUSEBUTTONDOWN) {
         for (int i = 0; i < SB_POT_COUNT; i++)

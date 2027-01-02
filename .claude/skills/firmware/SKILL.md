@@ -31,6 +31,7 @@ Full log of a simulation: `build-fw-linux/sim.log` or `build-fw-qemu/sim.log`.
 - QEMU hangs at start-up if the USB console is enabled: keep the options of `sdkconfig.qemu`.
 - CPU values from QEMU are optimistic (one instruction per cycle).
 - A stack overflow can corrupt another task without a message: trust the stack-margin check.
+- After a change of ESP-IDF installation, delete the `build*` directories: they keep the old paths.
 - `sdkconfig` files are generated. Change `firmware/sdkconfig.*` in git, then delete the build directory.
 - The ESP-IDF version is in `tools/setup-idf.sh`, `.github/workflows/ci.yml` and the documents: change all.
 

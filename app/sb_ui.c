@@ -13,6 +13,18 @@
 static const uint16_t COLOR[4] = {RGB(255, 140, 0), RGB(50, 205, 90), RGB(60, 130, 255), RGB(190, 90, 255)};
 static const uint16_t TRACK = RGB(40, 44, 52), INK = RGB(255, 255, 255);
 
+// Outline 44 x 18, terminal at the right, one bar for each level. 0: nothing to draw.
+static uint16_t battery_pixel(int level, int x, int y) {
+  static const uint16_t SHADE[SB_BATTERY_LEVELS + 1] = {RGB(255, 40, 30), RGB(255, 40, 30), RGB(255, 140, 0), RGB(50, 205, 90),
+                                                        RGB(50, 205, 90)};
+  x -= SB_LCD_SIZE / 2 - 24, y -= SB_UI_BATTERY_Y + 1;
+  if (level < 0 || x < 0 || x >= 48 || y < 0 || y >= 18) return 0;
+  if (x >= 44) return y >= 5 && y < 13 ? SHADE[level] : 0;
+  if (x < 2 || x >= 42 || y < 2 || y >= 16) return SHADE[level];
+  int bar = (x - 4) / 9;
+  return x >= 4 && (x - 4) % 9 < 7 && y >= 4 && y < 14 && bar < level ? SHADE[level] : 0;
+}
+
 // 5x7 glyphs, one byte per column, bit 0 at the top.
 static const struct { char c; uint8_t col[5]; } FONT[] = {
     {'0', {62, 81, 73, 69, 62}}, {'1', {0, 66, 127, 64, 0}},   {'2', {66, 97, 81, 73, 70}},
@@ -75,7 +87,8 @@ static uint16_t ring_pixel(const float value[4], float dx, float dy) {
   return (turn - 0.125f) / 0.75f <= value[ring] && value[ring] > 0 ? COLOR[ring] : TRACK;
 }
 
-void sb_ui_render(const sb_params_t *p, int y0, int rows, uint16_t *pixels) {
+void sb_ui_render(const sb_screen_t *screen, int y0, int rows, uint16_t *pixels) {
+  const sb_params_t *p = &screen->params;
   const float value[4] = {p->volume, p->a, p->b, p->c};
   label_t label[4] = {{.text = "ONDE", .y = 62, .scale = 3, .color = INK}};
   int labels = 2, width[4];
@@ -107,6 +120,8 @@ void sb_ui_render(const sb_params_t *p, int y0, int rows, uint16_t *pixels) {
       if (column >= 0 && column < 2 * WAVE_HALF_WIDTH && row >= top[column] && row <= bottom[column]) *pixels = INK;
       for (int i = 0; i < labels; i++)
         if (text_pixel(&label[i], width[i], x, y)) *pixels = label[i].color;
+      uint16_t battery = screen->battery_lit ? battery_pixel(screen->battery, x, y) : 0;
+      if (battery) *pixels = battery;
     }
   }
 }

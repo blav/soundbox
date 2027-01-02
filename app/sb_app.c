@@ -5,6 +5,8 @@
 
 _Static_assert(offsetof(sb_params_t, mode) == 16, "the mailbox copies four floats, then the mode");
 
+_Static_assert(SB_UI_BATTERY_Y % SB_STRIP_ROWS == 0, "the battery symbol must fit in one strip");
+
 void sb_mailbox_write(sb_mailbox_t *m, const sb_params_t *p) {
   uint32_t bits[4];
   memcpy(bits, p, sizeof bits);
@@ -45,6 +47,7 @@ void sb_app_control_step(sb_app_t *a) {
   a->hal.controls_read(a->hal.ctx, &raw);
   sb_params_t p = sb_controls_update(&a->controls, &raw);
   sb_mailbox_write(&a->mailbox, &p);
+  atomic_store(&a->battery_level, sb_battery_update(&a->battery, raw.battery_mv));
 }
 
 void sb_app_audio_step(sb_app_t *a) {
@@ -68,13 +71,19 @@ static bool same_screen(const sb_params_t *p, const sb_params_t *q) {
 }
 
 bool sb_app_display_step(sb_app_t *a) {
-  sb_params_t p;
-  if (!sb_mailbox_read(&a->mailbox, &p) || (a->drawn && same_screen(&p, &a->shown))) return false;
-  for (int y = 0; y < SB_LCD_SIZE; y += SB_STRIP_ROWS) {
-    sb_ui_render(&p, y, SB_STRIP_ROWS, a->strip);
+  sb_screen_t s = {.battery = atomic_load(&a->battery_level)};
+  s.battery_lit = s.battery != 0 || a->display_steps++ / SB_BLINK_STEPS % 2 == 0;
+  if (!sb_mailbox_read(&a->mailbox, &s.params)) return false;
+  bool all = !a->drawn || !same_screen(&s.params, &a->shown.params);
+  if (!all && s.battery == a->shown.battery && s.battery_lit == a->shown.battery_lit) return false;
+  // A change of the battery symbol alone costs one strip.
+  int first = all ? 0 : SB_UI_BATTERY_Y, end = all ? SB_LCD_SIZE : SB_UI_BATTERY_Y + SB_STRIP_ROWS;
+  if (!all) s.params = a->shown.params;
+  for (int y = first; y < end; y += SB_STRIP_ROWS) {
+    sb_ui_render(&s, y, SB_STRIP_ROWS, a->strip);
     a->hal.display_push(a->hal.ctx, y, SB_STRIP_ROWS, a->strip);
   }
-  a->shown = p;
+  a->shown = s;
   a->drawn = true;
   return true;
 }
