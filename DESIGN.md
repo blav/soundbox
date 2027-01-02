@@ -7,14 +7,14 @@ Statut : conception et approvisionnement
 ## 1. Objectif du projet
 
 Construire un petit synthétiseur numérique autonome, ludique
-et pédagogique, destiné principalement à Anna (7 ans).
+et pédagogique, destiné à un enfant.
 
 L'appareil doit permettre d'expérimenter la synthèse sonore
 et de produire des sons variés en manipulant directement
 des commandes physiques.
 
-Le projet s'inspire notamment d'un montage électronique
-réalisé durant mon enfance, dans lequel trois oscillateurs
+Le projet s'inspire notamment d'un ancien montage
+électronique, dans lequel trois oscillateurs
 à signaux carrés étaient combinés par des portes XOR,
 produisant des textures sonores complexes : hélicoptères,
 marteaux-piqueurs, vibrations et sons métalliques.
@@ -292,11 +292,11 @@ destiné à un enfant.
 
 ## 7. Potentiomètres
 
-Quatre potentiomètres linéaires B100K.
+Quatre potentiomètres linéaires B10K.
 
 Caractéristiques :
 
-- Résistance : 100 kilo-ohms.
+- Résistance : 10 kilo-ohms.
 - Courbe linéaire (marquage B, et non A).
 - Trois broches.
 - Montage sur façade.
@@ -307,16 +307,14 @@ Câblage de chaque potentiomètre :
     3,3 V
       |
       |
-    [100K ] ---- Curseur ---- GPIO ADC
+    [ 10K ] ---- Curseur ---- GPIO ADC
       |                         |
       |                       100 nF
       |                         |
      GND ---------------------- GND
 
-Le condensateur de 100 nF est obligatoire avec 100 kilo-ohms.
-La résistance de source atteint 25 kilo-ohms à mi-course :
-il fournit le courant d'échantillonnage de l'ADC et réduit
-le bruit. Constante de temps : 2,5 ms au plus.
+Le condensateur de 100 nF permet de réduire le bruit
+sur la mesure analogique.
 
 Ne jamais alimenter les potentiomètres en 5 V
 lorsqu'ils sont directement connectés aux ADC.
@@ -409,7 +407,8 @@ Module annoncé : 38 × 45,5 × 3,2 mm ; zone d'affichage : 32,4 mm.
 
 ### 9.2. Batterie
 
-Référence étudiée : LG HG2.
+Marquage des cellules reçues : LGABHG21865 / U055B242A7,
+soit une LG HG2 si la cellule est authentique.
 
 Caractéristiques annoncées :
 
@@ -423,18 +422,18 @@ Caractéristiques annoncées :
 
 Dix batteries ont été commandées.
 
-La référence exacte des batteries commandées n'est
-pas confirmée par le récapitulatif des commandes.
-
-Vérifier leur authenticité, leur capacité, leur état
-et leur documentation avant toute utilisation.
+Le marquage ne prouve pas l'authenticité : ce modèle est
+souvent contrefait. Contrôles à faire avant la première
+charge : docs/pinout.md, « Qualifier les cellules ».
 
 Le prix particulièrement bas justifie une vigilance
 accrue sur leur provenance et leurs caractéristiques.
 
 ### 9.3. Protection BMS 1S
 
-Module de protection annoncé pour 5 à 6 A.
+Module annoncé pour 5 à 6 A, avec deux puces 8205A.
+Marquage du module reçu : JH-886138-88230,
+WNB2019/01/10.
 
 Fonctions attendues :
 
@@ -869,14 +868,12 @@ Aucune date de livraison ferme connue.
 - Quantité : 4.
 - Prix total : 37,81 €.
 - Prix unitaire moyen : 9,45 €.
-- Commande : 3078958546777129.
 
 ### 13.2. Modules SW6106
 
 - Quantité : 3.
 - Prix total : 20,37 €.
 - Prix unitaire : 6,79 €.
-- Commande : 3078958546757129.
 
 ### 13.3. Modules de protection 1S
 
@@ -884,14 +881,12 @@ Aucune date de livraison ferme connue.
 - Quantité : 1 lot.
 - Nombre de modules dans le lot à confirmer.
 - Prix total : 9,19 €.
-- Commande : 3078958546737129.
 
 ### 13.4. Amplificateurs MAX98357A
 
 - Quantité : 5.
 - Prix total : 11,19 €.
 - Prix unitaire moyen : 2,24 €.
-- Commande : 3078958546717129.
 
 ### 13.5. Batteries lithium-ion
 
@@ -899,20 +894,17 @@ Aucune date de livraison ferme connue.
 - Quantité : 10.
 - Prix total : 23,34 €.
 - Prix unitaire moyen : 2,33 €.
-- Commande : 3078958546677129.
 - Référence exacte et authenticité à confirmer.
 
 ### 13.6. Flux de soudure à la colophane
 
 - Quantité : 90 g.
 - Prix total : 8,48 €.
-- Commande : 3078958546697129.
 
 ### 13.7. Flux YF-RMA-223
 
 - Quantité : 100 cc.
 - Prix total : 13,99 €.
-- Commande : 3078958546657129.
 
 ### Récapitulatif financier
 
@@ -927,9 +919,6 @@ Aucune date de livraison ferme connue.
 | Flux RMA-223 | 100 cc | 13,99 € |
 | TOTAL | | 124,37 € |
 
-Ces données proviennent du récapitulatif des e-mails
-de confirmation précédemment consultés.
-
 ## 14. Nomenclature par appareil
 
 Liste unique, avec statuts : [docs/bom.md](docs/bom.md).
@@ -940,7 +929,7 @@ Liste unique, avec statuts : [docs/bom.md](docs/bom.md).
 
 Mots-clés AliExpress :
 
-- B100K linear potentiometer panel mount
+- B10K linear potentiometer panel mount
 - Potentiometer knob 6mm shaft
 - 4 ohm 3W speaker
 - 18650 battery holder single cell
@@ -993,12 +982,6 @@ Budget indicatif : 20 à 30 € pour un assortiment.
 ### Bambu Lab A1 Combo
 
 Imprimante commandée le 13 décembre 2026.
-
-Fournisseur : Atome3D.
-
-Commande : A3D-219978.
-
-Transporteur : TNT.
 
 Caractéristiques :
 
@@ -1312,7 +1295,7 @@ Recherches utiles :
 - [ ] Tester le fonctionnement prolongé.
 - [ ] Vérifier la recharge.
 - [ ] Vérifier la sécurité pour les enfants.
-- [ ] Faire tester l'appareil par Anna.
+- [ ] Faire tester l'appareil par un enfant, avec un adulte.
 
 ## 21. Décisions et points ouverts
 

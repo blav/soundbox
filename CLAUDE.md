@@ -1,6 +1,6 @@
 # Soundbox
 
-Children's synthesizer (7 years old) on ESP32-S3: 4 knobs, mode switch, round GC9A01 screen, MAX98357A amplifier.
+Children's synthesizer on ESP32-S3: 4 knobs, mode switch, round GC9A01 screen, MAX98357A amplifier.
 Two modes: classic waveforms, and XOR of three square oscillators.
 
 **Hardware status:** no real board has run this code yet. Simulation is the only evidence. Update this line when that changes.
