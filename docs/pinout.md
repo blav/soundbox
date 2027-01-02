@@ -110,6 +110,10 @@ qu'aucune charge rapide (9/12 V) ne soit négociée vers le montage.
 
 Face des pastilles, de gauche à droite : **B+, P+, P−, B−**.
 
+![BMS, face des composants](images/pieces/bms-face-composants.jpg)
+
+Face des composants, **l'ordre est inversé** : B− à gauche, B+ à droite.
+
 - Fils du support sur les deux carrés des extrémités, B+ et B−. Fils du SW6106
   sur les deux plots étamés, P+ et P−. P+ et P− ne sont séparés que de quelques
   millimètres : isoler.
@@ -145,10 +149,9 @@ Selon la fiche technique, le SW6106 charge à **2,5 A sous 5 V** et à
 
 - Une HG2 authentique admet 4 A (1,5 A en charge standard). Les 2,5 A du
   SW6106 conviennent donc, mais seulement après qualification de la cellule.
-- Le calibre du BMS dépend du nombre de puces **8205A** sur l'autre face :
-  deux puces, environ 4 à 5 A en continu ; une seule, environ 2 à 2,5 A, donc
-  **à la limite** à 2,5 A. Avec une seule, surveiller la température et
-  préférer un modèle à deux puces.
+- Le BMS reçu porte **deux puces 8205A** : environ 4 à 5 A en continu
+  (estimation usuelle, annonce : 5–6 A). Les 2,5 A sous 5 V conviennent. Les 4 A
+  sous 9/12 V sont trop proches de la limite : toujours charger en 5 V.
 - Utiliser un chargeur 5 V simple avec un câble USB-A vers USB-C, pas un
   chargeur USB-C PD ni un chargeur rapide.
 - Contrôler l'échauffement du support et de ses fils à 2,5 A.
@@ -164,7 +167,8 @@ LGDBHG21865 comme marquage d'origine : ce n'est pas une preuve, mais un doute.
 Pour chaque cellule :
 
 1. Aspect : gaine intacte, aucune bosse, fuite, rouille ou trace de soudure.
-2. Tension à réception : 3,3 à 3,8 V. Sous 2,5 V : ne pas utiliser.
+2. Tension à réception : 3,3 à 3,8 V (première cellule mesurée : 3,6 V). Sous
+   2,5 V : ne pas utiliser.
 3. Masse : environ 45 à 48 g. Nettement moins : contrefaçon probable.
 4. Chargeur de test avec mesure : charge à 1 A ou moins, jusqu'à 4,2 V, sur une
    surface ininflammable et sous surveillance. Tiède au plus.

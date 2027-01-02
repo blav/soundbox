@@ -13,7 +13,7 @@ capture de l'annonce. « — » : inconnu.
 | Amplificateur I2S | MAX98357A, mono, classe D | 1 | 5 V | 2,24 € | Reçu (5) | [04](images/commandes/04-ampli-max98357a.jpg) |
 | Écran rond | GC9A01, 1,28", 240 × 240, SPI, 8 broches | 1 | 3,3 V | 4,90 €* | Acheté (5) | [06](images/commandes/06-ecran-gc9a01.jpg) |
 | Charge et 5 V | SW6106, 1S, USB-C et USB-A | 1 | Cellule 1S | 6,79 € | Reçu (3) | [02](images/commandes/02-module-sw6106.jpg) |
-| Protection (BMS) | 1S, JH-886138-88230 | 1 | Cellule 1S | — | Reçu, calibre à confirmer (nombre de 8205A) | [05](images/commandes/05-protection-bms-1s.jpg), [pièce reçue](images/pieces/bms-face-pastilles.jpg) |
+| Protection (BMS) | 1S, JH-886138-88230, 2 × 8205A, environ 5 A | 1 | Cellule 1S | — | Reçu | [05](images/commandes/05-protection-bms-1s.jpg), [pièce reçue](images/pieces/bms-face-pastilles.jpg) |
 
 ## 2. Résistances, condensateurs, potentiomètres
 

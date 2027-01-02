@@ -431,7 +431,7 @@ accrue sur leur provenance et leurs caractéristiques.
 
 ### 9.3. Protection BMS 1S
 
-Module annoncé pour 5 à 6 A, calibre à confirmer.
+Module annoncé pour 5 à 6 A, avec deux puces 8205A.
 Marquage du module reçu : JH-886138-88230,
 WNB2019/01/10.
 
