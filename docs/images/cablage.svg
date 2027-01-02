@@ -112,7 +112,7 @@
 <circle cx="985" cy="780" r="5" fill="#222222"/>
 <circle cx="120" cy="95" r="27" fill="#ddd" stroke="#333" stroke-width="2"/>
 <text x="153" y="86" font-size="14" text-anchor="start" fill="#111" font-weight="bold">Paramètre C</text>
-<text x="153" y="104" font-size="12" text-anchor="start" fill="#111">B100K</text>
+<text x="153" y="104" font-size="12" text-anchor="start" fill="#111">B10K</text>
 <circle cx="75" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <text x="84" y="133" font-size="12" text-anchor="start" fill="#111" font-weight="bold">3</text>
 <circle cx="120" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -132,7 +132,7 @@
 <circle cx="165" cy="170" r="5" fill="#222222"/>
 <circle cx="330" cy="95" r="27" fill="#ddd" stroke="#333" stroke-width="2"/>
 <text x="363" y="86" font-size="14" text-anchor="start" fill="#111" font-weight="bold">Paramètre B</text>
-<text x="363" y="104" font-size="12" text-anchor="start" fill="#111">B100K</text>
+<text x="363" y="104" font-size="12" text-anchor="start" fill="#111">B10K</text>
 <circle cx="285" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <text x="294" y="133" font-size="12" text-anchor="start" fill="#111" font-weight="bold">3</text>
 <circle cx="330" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -152,7 +152,7 @@
 <circle cx="375" cy="170" r="5" fill="#222222"/>
 <circle cx="540" cy="95" r="27" fill="#ddd" stroke="#333" stroke-width="2"/>
 <text x="573" y="86" font-size="14" text-anchor="start" fill="#111" font-weight="bold">Paramètre A</text>
-<text x="573" y="104" font-size="12" text-anchor="start" fill="#111">B100K</text>
+<text x="573" y="104" font-size="12" text-anchor="start" fill="#111">B10K</text>
 <circle cx="495" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <text x="504" y="133" font-size="12" text-anchor="start" fill="#111" font-weight="bold">3</text>
 <circle cx="540" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -172,7 +172,7 @@
 <circle cx="585" cy="170" r="5" fill="#222222"/>
 <circle cx="750" cy="95" r="27" fill="#ddd" stroke="#333" stroke-width="2"/>
 <text x="783" y="86" font-size="14" text-anchor="start" fill="#111" font-weight="bold">VOLUME</text>
-<text x="783" y="104" font-size="12" text-anchor="start" fill="#111">B100K</text>
+<text x="783" y="104" font-size="12" text-anchor="start" fill="#111">B10K</text>
 <circle cx="705" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
 <text x="714" y="133" font-size="12" text-anchor="start" fill="#111" font-weight="bold">3</text>
 <circle cx="750" cy="128" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>
@@ -190,7 +190,7 @@
 <polyline points="777,170 795,170" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="750" cy="170" r="5" fill="#e67e00"/>
 <circle cx="795" cy="170" r="5" fill="#222222"/>
-<text x="130" y="216" font-size="13" text-anchor="start" fill="#111" font-weight="bold">100 nF OBLIGATOIRE</text>
+<text x="130" y="216" font-size="13" text-anchor="start" fill="#111" font-weight="bold">100 nF, contre le bruit</text>
 <text x="130" y="233" font-size="12" text-anchor="start" fill="#111">entre cosses 2 et 1 (x4)</text>
 <polyline points="1062,360 330,360" fill="none" stroke="#b99700" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="330" cy="360" r="6" fill="#f3d77a" stroke="#333" stroke-width="1.5"/>

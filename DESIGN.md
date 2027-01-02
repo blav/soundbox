@@ -292,11 +292,11 @@ destiné à un enfant.
 
 ## 7. Potentiomètres
 
-Quatre potentiomètres linéaires B100K.
+Quatre potentiomètres linéaires B10K.
 
 Caractéristiques :
 
-- Résistance : 100 kilo-ohms.
+- Résistance : 10 kilo-ohms.
 - Courbe linéaire (marquage B, et non A).
 - Trois broches.
 - Montage sur façade.
@@ -307,16 +307,14 @@ Câblage de chaque potentiomètre :
     3,3 V
       |
       |
-    [100K ] ---- Curseur ---- GPIO ADC
+    [ 10K ] ---- Curseur ---- GPIO ADC
       |                         |
       |                       100 nF
       |                         |
      GND ---------------------- GND
 
-Le condensateur de 100 nF est obligatoire avec 100 kilo-ohms.
-La résistance de source atteint 25 kilo-ohms à mi-course :
-il fournit le courant d'échantillonnage de l'ADC et réduit
-le bruit. Constante de temps : 2,5 ms au plus.
+Le condensateur de 100 nF permet de réduire le bruit
+sur la mesure analogique.
 
 Ne jamais alimenter les potentiomètres en 5 V
 lorsqu'ils sont directement connectés aux ADC.
@@ -409,7 +407,8 @@ Module annoncé : 38 × 45,5 × 3,2 mm ; zone d'affichage : 32,4 mm.
 
 ### 9.2. Batterie
 
-Référence étudiée : LG HG2.
+Marquage des cellules reçues : LGABHG21865 / U055B242A7,
+soit une LG HG2 si la cellule est authentique.
 
 Caractéristiques annoncées :
 
@@ -423,18 +422,18 @@ Caractéristiques annoncées :
 
 Dix batteries ont été commandées.
 
-La référence exacte des batteries commandées n'est
-pas confirmée par le récapitulatif des commandes.
-
-Vérifier leur authenticité, leur capacité, leur état
-et leur documentation avant toute utilisation.
+Le marquage ne prouve pas l'authenticité : ce modèle est
+souvent contrefait. Contrôles à faire avant la première
+charge : docs/pinout.md, « Qualifier les cellules ».
 
 Le prix particulièrement bas justifie une vigilance
 accrue sur leur provenance et leurs caractéristiques.
 
 ### 9.3. Protection BMS 1S
 
-Module de protection annoncé pour 5 à 6 A.
+Module annoncé pour 5 à 6 A, calibre à confirmer.
+Marquage du module reçu : JH-886138-88230,
+WNB2019/01/10.
 
 Fonctions attendues :
 
@@ -940,7 +939,7 @@ Liste unique, avec statuts : [docs/bom.md](docs/bom.md).
 
 Mots-clés AliExpress :
 
-- B100K linear potentiometer panel mount
+- B10K linear potentiometer panel mount
 - Potentiometer knob 6mm shaft
 - 4 ohm 3W speaker
 - 18650 battery holder single cell

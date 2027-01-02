@@ -36,9 +36,8 @@ USB en bas). « N° » = position depuis l'antenne.
 | ☐ | 22 | GND | Rail GND | noir |
 
 - Cosse 1 des 4 potentiomètres : GND.
-- 100 nF entre les cosses 2 et 1 de chaque potentiomètre, **obligatoire** :
-  les potentiomètres sont des B100K.
-- Fils des cosses 2 courts, éloignés du haut-parleur et de l'ampli.
+- 100 nF entre les cosses 2 et 1 de chaque potentiomètre (B10K).
+- Fils des cosses 2 éloignés du haut-parleur et de l'ampli.
 - Potentiomètre vu de l'arrière, cosses en bas : 3 – 2 – 1 de gauche à droite.
   Si la rotation est inversée, permuter les cosses 1 et 3.
 
@@ -105,6 +104,19 @@ Le SW6106 n'a **pas de pastille 5 V** visible : prendre le 5 V sur son port
 USB-A avec une fiche mâle. Isoler D+ et D− séparément, sans les relier, pour
 qu'aucune charge rapide (9/12 V) ne soit négociée vers le montage.
 
+#### BMS reçu (JH-886138-88230)
+
+![BMS, face des pastilles](images/pieces/bms-face-pastilles.jpg)
+
+Face des pastilles, de gauche à droite : **B+, P+, P−, B−**.
+
+- Fils du support sur les deux carrés des extrémités, B+ et B−. Fils du SW6106
+  sur les deux plots étamés, P+ et P−. P+ et P− ne sont séparés que de quelques
+  millimètres : isoler.
+- Les languettes de nickel servent à souder une cellule par points. Les couper
+  au ras du circuit, ou les isoler : elles sont reliées à B+ et B−.
+- Mettre ensuite le circuit sous gaine thermorétractable.
+
 Ne pas utiliser B− du BMS comme masse : la masse du montage est côté P−.
 
 ## 2. Ordre de montage et contrôles
@@ -131,18 +143,42 @@ Cellule retirée et USB débranchés pendant toute soudure.
 Selon la fiche technique, le SW6106 charge à **2,5 A sous 5 V** et à
 **4 A sous 9/12 V**.
 
-- Les cellules reçues sont sans référence confirmée : ne pas les charger
-  avant d'avoir identifié leur courant de charge maximal (≥ 2,5 A requis).
-- La capture du BMS montre la variante **3 A** ; DESIGN.md indique 5–6 A.
-  Vérifier la pièce reçue. En 3 A, la charge à 4 A est exclue.
+- Une HG2 authentique admet 4 A (1,5 A en charge standard). Les 2,5 A du
+  SW6106 conviennent donc, mais seulement après qualification de la cellule.
+- Le calibre du BMS dépend du nombre de puces **8205A** sur l'autre face :
+  deux puces, environ 4 à 5 A en continu ; une seule, environ 2 à 2,5 A, donc
+  **à la limite** à 2,5 A. Avec une seule, surveiller la température et
+  préférer un modèle à deux puces.
 - Utiliser un chargeur 5 V simple avec un câble USB-A vers USB-C, pas un
   chargeur USB-C PD ni un chargeur rapide.
 - Contrôler l'échauffement du support et de ses fils à 2,5 A.
 
+### Qualifier les cellules
+
+![Cellule reçue](images/pieces/cellule-hg2.jpg)
+
+Marquage : LGABHG21865 / U055B242A7. C'est celui d'une LG HG2, un modèle souvent
+contrefait, et le prix (2,33 €) est bas. Les documents trouvés citent plutôt
+LGDBHG21865 comme marquage d'origine : ce n'est pas une preuve, mais un doute.
+
+Pour chaque cellule :
+
+1. Aspect : gaine intacte, aucune bosse, fuite, rouille ou trace de soudure.
+2. Tension à réception : 3,3 à 3,8 V. Sous 2,5 V : ne pas utiliser.
+3. Masse : environ 45 à 48 g. Nettement moins : contrefaçon probable.
+4. Chargeur de test avec mesure : charge à 1 A ou moins, jusqu'à 4,2 V, sur une
+   surface ininflammable et sous surveillance. Tiède au plus.
+5. Décharge à 0,5–1 A jusqu'à 2,8 V : au moins 2700 mAh. Autour de 2000 à
+   2500 mAh : autre cellule regainée, ne pas lui appliquer les 2,5 A.
+6. Résistance interne : environ 15 à 30 mΩ.
+7. Repos de 7 jours après charge : perte de quelques centièmes de volt au plus.
+
+Une cellule qui échoue à un seul contrôle va au recyclage. Sans chargeur de
+test, acheter une cellule chez un revendeur spécialisé reconnu.
+
 ### Bruit des potentiomètres
 
-Avec 100 kΩ, les entrées ADC captent environ dix fois plus les parasites
-qu'avec 10 kΩ. Avant de souder, mesurer environ 100 kΩ entre les cosses 1 et 3.
+Avant de souder, mesurer environ 10 kΩ entre les cosses 1 et 3.
 
 Si l'étape `controls` du test matériel montre plus de ± 15 : raccourcir les
 fils, puis déplacer le 100 nF côté ESP32, entre le GPIO et GND.
@@ -179,6 +215,8 @@ l'USB ; l'ampli est alors non alimenté et reste muet.
 
 ## 5. Sources
 
+- [LG HG2, mesures et valeurs constructeur](https://lygte-info.dk/review/batteries2012/LG%2018650%20HG2%203000mAh%20(Brown)%20UK.html)
+- [Contrefaçons de la HG2](https://budgetlightforum.com/t/lg-hg2-counterfeit-warning/39595)
 - [SW6106, fiche technique v2.2](https://files.waveshare.com/wiki/common/SW6106%20Datasheet.pdf)
 - [Schéma et brochage YD-ESP32-S3](https://github.com/deepcoder/YD-ESP32-23)
 - [MAX98357A, brochage Adafruit](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts)
