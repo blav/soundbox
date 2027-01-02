@@ -14,7 +14,7 @@ Tout le code applicatif s'exécute sur Mac, Linux et en CI. Seul
     brew install cmake ninja sdl2            # Mac, une seule fois
     cmake -S . -B build -G Ninja && cmake --build build
     ctest --test-dir build -j4 --output-on-failure
-    ./build/soundbox-live                    # souris sur les boutons, Espace = mode
+    ./build/soundbox-live                    # souris sur les boutons, Espace = mode, flèches = batterie
     ./build/soundbox-sim tests/scenarios/helicopter.txt   # résultats dans out/
 
 Après un changement de son ou d'écran volontaire :
@@ -29,6 +29,7 @@ Une instruction par ligne, temps en secondes, `#` pour un commentaire.
 |---|---|
 | `duration 5` | Durée ; à placer en premier |
 | `set T COMMANDE VALEUR` | Commandes : `volume`, `a`, `b`, `c` (0 à 1, ou `440hz`), `mode` (`wave`, `xor`) |
+| `set T battery 3700` | Tension de la cellule en mV (`ramp` possible) ; 0 par défaut : pas de symbole |
 | `ramp T0 T1 COMMANDE V0 V1` | Rotation continue d'un bouton |
 | `shot T NOM` | Image de l'écran (PNG), par ordre de temps |
 | `oversample 1` | Suréchantillonnage, 1 à 8 (8 par défaut) |
@@ -44,7 +45,8 @@ Une instruction par ligne, temps en secondes, `#` pour un commentaire.
 
 Mesures : `peak`, `rms`, `dc`, `step` (plus grand saut entre deux
 échantillons : clics), `freq` (Hz), `centroid` (brillance, Hz), `alias` (dB).
-Totaux sur toute la durée : `clipped`, `late` (blocs en retard), `frames`.
+Totaux sur toute la durée : `clipped`, `late` (blocs en retard), `frames`,
+`battery` (niveau final, -1 à 4).
 
 ## Firmware
 
@@ -63,6 +65,7 @@ Test matériel, à lancer en premier sur la carte câblée :
 | `screen` | Rouge, vert, bleu, puis carré blanc en haut à gauche et rouge en haut à droite | Ordre des couleurs, inversion ou miroir dans `init_display()` ; image instable : réduire `BOARD_LCD_HZ` |
 | `audio` | Sinus 440 Hz faible et propre, 2 s | Câblage BCLK, LRC, DIN |
 | `controls` | Sous 120 et au-dessus de 3900 aux butées, bruit ± 15 au plus | `RAW_LO`, `RAW_HI`, `DEADBAND` dans `app/sb_controls.c` |
+| `battery` (même ligne) | Tension du multimètre à ± 50 mV | Pont de résistances, puis seuils dans `app/sb_battery.c` |
 
 Ensuite, l'application affiche toutes les 10 s le temps de calcul maximal,
 les blocs en retard et les sous-alimentations audio (`underruns`).

@@ -12,10 +12,10 @@
 
 #define MAX_ITEMS 256
 #define REFERENCE_WINDOW (SB_SAMPLE_RATE / 4)
-enum { MODE = SB_POT_COUNT, CONTROL_COUNT };
-static const char *const CONTROL[CONTROL_COUNT] = {"volume", "a", "b", "c", "mode"};
+enum { MODE = SB_POT_COUNT, BATTERY, CONTROL_COUNT };
+static const char *const CONTROL[CONTROL_COUNT] = {"volume", "a", "b", "c", "mode", "battery"};
 
-typedef struct { int control; double t0, t1, v0, v1; } move_t;          // v: raw ADC value, or 0/1 for the mode
+typedef struct { int control; double t0, t1, v0, v1; } move_t;          // v: raw ADC value, 0/1 for the mode, mV for the battery
 typedef struct { double t, ms; } stall_t;
 typedef struct { double t; char name[32]; } shot_t;
 typedef struct { int line; char metric[12]; double t0, t1, lo, hi; } expect_t;
@@ -67,6 +67,8 @@ static void fake_controls(void *ctx, sb_raw_controls_t *out) {
     v = fmin(fmax(v, sim.lo), sim.hi); // pots that do not reach the rails
     out->pot[i] = (uint16_t)lrint(v);
   }
+  double battery = control_value(BATTERY, t, &since);
+  out->battery_mv = (uint16_t)(battery > 0 ? fmax(0, battery + sim.noise * random_unit()) : 0);
   out->mode_closed = control_value(MODE, t, &since) > 0.5;
   if (t > 0 && since * 1000 < sim.bounce_ms) out->mode_closed = random_unit() > 0;
 }
@@ -110,6 +112,7 @@ static bool parse_value(int control, const char *s, int *mode, double *out) {
   char *end;
   double v = strtod(s, &end);
   if (end == s) return false;
+  if (control == BATTERY) return *out = v, !*end && v >= 0 && v <= 5000;
   if (!strcmp(end, "hz")) {
     if (control == SB_POT_VOLUME || (!*mode && control != SB_POT_A)) return false;
     v = sb_hz_to_position(*mode ? SB_XOR_RANGE[control - SB_POT_A] : SB_WAVE_A, (float)v);
@@ -181,6 +184,7 @@ static bool measure(const expect_t *x, double *v) {
   if (!strcmp(x->metric, "clipped")) return *v = app.engine.clipped, true;
   if (!strcmp(x->metric, "late")) return *v = atomic_load(&app.late_blocks), true;
   if (!strcmp(x->metric, "frames")) return *v = sim.frames, true;
+  if (!strcmp(x->metric, "battery")) return *v = atomic_load(&app.battery_level), true; // at the end
   return false;
 }
 

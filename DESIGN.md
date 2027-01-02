@@ -342,13 +342,14 @@ Proposition pour une carte ESP32-S3 générique.
 | I2S BCLK | GPIO16 |
 | I2S WS / LRC | GPIO17 |
 | I2S DOUT | GPIO18 |
+| Mesure batterie | GPIO8 |
 | Écran DC | GPIO9 |
 | Écran CS | GPIO10 |
 | Écran SDA (MOSI) | GPIO11 |
 | Écran SCL (SCK) | GPIO12 |
 | Écran RES | GPIO14 |
 
-Les quatre potentiomètres utilisent ADC1.
+Les quatre potentiomètres et la batterie utilisent ADC1.
 
 Vérifier que ces GPIO sont disponibles sur le modèle
 exact de carte commandé.
@@ -1089,6 +1090,8 @@ Disposition indicative, non validée.
 - Ouverture USB-C.
 - Grille du haut-parleur.
 - Fenêtre ronde pour l'écran GC9A01.
+- Fenêtre transparente et fermée devant les LED du SW6106 :
+  niveau et charge visibles même appareil éteint.
 - Supports internes des PCB.
 - Logement sécurisé de la batterie.
 - Passage des fils.
@@ -1122,6 +1125,8 @@ Paramètres à prévoir :
     speaker_mount_spacing = ...;
     usb_opening_width = ...;
     usb_opening_height = ...;
+    charge_window_width = ...;
+    charge_window_height = ...;
 
     insert_outer_diameter = ...;
     insert_length = ...;

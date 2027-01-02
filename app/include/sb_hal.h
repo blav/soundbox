@@ -10,6 +10,7 @@ enum { SB_POT_VOLUME, SB_POT_A, SB_POT_B, SB_POT_C, SB_POT_COUNT };
 typedef struct {
   uint16_t pot[SB_POT_COUNT]; // 0..SB_ADC_MAX
   bool mode_closed;           // switch to GND: closed = XOR
+  uint16_t battery_mv;        // cell voltage; 0 if it is not measured
 } sb_raw_controls_t;
 
 typedef struct {

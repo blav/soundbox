@@ -6,6 +6,7 @@
 #include "driver/gpio.h"
 #include "driver/i2s_std.h"
 #include "driver/spi_master.h"
+#include "esp_adc/adc_cali_scheme.h"
 #include "esp_adc/adc_oneshot.h"
 #include "esp_heap_caps.h"
 #include "esp_lcd_gc9a01.h"
@@ -21,6 +22,7 @@
 static const adc_channel_t POT[SB_POT_COUNT] = BOARD_POT_CHANNELS;
 static i2s_chan_handle_t i2s;
 static adc_oneshot_unit_handle_t adc;
+static adc_cali_handle_t battery_calibration;
 static esp_lcd_panel_handle_t lcd;
 static SemaphoreHandle_t lcd_done;
 static uint16_t *lcd_buffer;
@@ -31,16 +33,21 @@ static void audio_write(void *ctx, const int16_t *x, size_t n) {
   ESP_ERROR_CHECK(i2s_channel_write(i2s, x, n * sizeof *x, &written, portMAX_DELAY));
 }
 
-static void controls_read(void *ctx, sb_raw_controls_t *out) {
-  for (int i = 0; i < SB_POT_COUNT; i++) {
-    int sum = 0;
-    for (int k = 0; k < ADC_AVERAGE; k++) {
-      int raw = 0;
-      ESP_ERROR_CHECK(adc_oneshot_read(adc, POT[i], &raw));
-      sum += raw;
-    }
-    out->pot[i] = (uint16_t)(sum / ADC_AVERAGE);
+static int adc_average(adc_channel_t channel) {
+  int sum = 0;
+  for (int k = 0; k < ADC_AVERAGE; k++) {
+    int raw = 0;
+    ESP_ERROR_CHECK(adc_oneshot_read(adc, channel, &raw));
+    sum += raw;
   }
+  return sum / ADC_AVERAGE;
+}
+
+static void controls_read(void *ctx, sb_raw_controls_t *out) {
+  for (int i = 0; i < SB_POT_COUNT; i++) out->pot[i] = (uint16_t)adc_average(POT[i]);
+  int mv = 0;
+  ESP_ERROR_CHECK(adc_cali_raw_to_voltage(battery_calibration, adc_average(BOARD_BATTERY_CHANNEL), &mv));
+  out->battery_mv = (uint16_t)(mv * BOARD_BATTERY_RATIO);
   out->mode_closed = gpio_get_level(BOARD_MODE_SWITCH) == 0;
 }
 
@@ -85,6 +92,9 @@ static void init_controls(void) {
   ESP_ERROR_CHECK(adc_oneshot_new_unit(&(adc_oneshot_unit_init_cfg_t){.unit_id = ADC_UNIT_1}, &adc));
   const adc_oneshot_chan_cfg_t config = {.atten = ADC_ATTEN_DB_12, .bitwidth = ADC_BITWIDTH_12};
   for (int i = 0; i < SB_POT_COUNT; i++) ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, POT[i], &config));
+  ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, BOARD_BATTERY_CHANNEL, &config));
+  const adc_cali_curve_fitting_config_t calibration = {.unit_id = ADC_UNIT_1, .atten = config.atten, .bitwidth = config.bitwidth};
+  ESP_ERROR_CHECK(adc_cali_create_scheme_curve_fitting(&calibration, &battery_calibration));
   const gpio_config_t mode = {.pin_bit_mask = 1ull << BOARD_MODE_SWITCH, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE};
   ESP_ERROR_CHECK(gpio_config(&mode));
 }

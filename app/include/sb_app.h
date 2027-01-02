@@ -2,6 +2,7 @@
 #pragma once
 #include <stdatomic.h>
 
+#include "sb_battery.h"
 #include "sb_controls.h"
 #include "sb_hal.h"
 #include "sb_ui.h"
@@ -9,6 +10,7 @@
 #define SB_BLOCK 240          // 5 ms
 #define SB_DISPLAY_PERIOD_MS 50
 #define SB_STRIP_ROWS 20
+#define SB_BLINK_STEPS 10     // display steps in each half of the 1 Hz blinking
 
 // Single-writer snapshot of the controls. Never blocks the reader.
 typedef struct {
@@ -24,14 +26,17 @@ typedef struct {
   sb_mailbox_t mailbox;
   // control task
   sb_controls_t controls;
+  sb_battery_t battery;
+  atomic_int battery_level; // read by the display task
   // audio task
   sb_engine_t engine;
   sb_params_t audio_params;
   int16_t block[SB_BLOCK];
   uint64_t last_write_us;
   // display task
-  sb_params_t shown;
+  sb_screen_t shown;
   bool drawn;
+  unsigned display_steps;
   uint16_t strip[SB_LCD_SIZE * SB_STRIP_ROWS];
   // statistics, written by the audio task
   atomic_uint late_blocks;   // rendering took longer than the block lasts

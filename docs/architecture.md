@@ -22,7 +22,7 @@ flowchart TD
 | Dossier | Rôle |
 |---|---|
 | `dsp/` | `sb_engine` : oscillateurs, suréchantillonnage, filtre, volume, fondus |
-| `app/` | `sb_controls` (ADC vers positions), `sb_ui` (dessin), `sb_app` (étapes des tâches) |
+| `app/` | `sb_controls` (ADC vers positions), `sb_battery` (tension vers niveau), `sb_ui` (dessin), `sb_app` (étapes des tâches) |
 | `sim/` | Simulateur à scénarios, fenêtre interactive, mesures audio, WAV et PNG |
 | `tests/` | Tests Unity, scénarios, références dans `golden/` |
 | `firmware/` | Projet ESP-IDF : tâches, pilotes, périphériques simulés, test matériel |
@@ -37,6 +37,24 @@ flowchart TD
    jamais : si l'écriture est en cours, il garde l'état précédent.
 4. Tâche audio : `sb_engine_set_params`, puis rendu d'un bloc.
    Tâche écran : redessin seulement si une valeur a changé.
+
+## Batterie
+
+`controls_read` donne aussi la tension de la cellule. `sb_battery_update` la
+filtre sur 5 s et donne un niveau de 0 à 4, avec hystérésis de 60 mV.
+
+| Tension filtrée | Symbole |
+|---|---|
+| ≥ 3,9 V | Vert, 4 barres |
+| ≥ 3,7 V | Vert, 3 barres |
+| ≥ 3,5 V | Orange, 2 barres |
+| ≥ 3,3 V | Rouge, 1 barre |
+| < 3,3 V | Rouge vide, clignote à 1 Hz |
+| < 2,5 V | Aucun : pas de batterie ou mesure non câblée |
+
+Seuils provisoires, à régler sur la batterie réelle (`app/sb_battery.c`).
+L'ESP32 ne sait pas si la batterie charge : le niveau est alors surestimé. La
+charge se lit sur les LED du SW6106, par la fenêtre du boîtier, même éteint.
 
 ## Tâches du firmware
 

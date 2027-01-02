@@ -22,6 +22,8 @@ capture de l'annonce. « — » : inconnu.
 | Potentiomètre | **B100K**, 100 kΩ **linéaire**, 3 cosses, montage façade | 4 | Volume, A, B, C | Valeur confirmée : les 4 sont des B100K |
 | Condensateur céramique | 100 nF, X7R, ≥ 10 V | 4 | Cosses 2 et 1 de chaque potentiomètre, **obligatoire** | Achat non confirmé |
 | Condensateur céramique | 100 nF, X7R, ≥ 10 V | 1 | Vin/GND de l'ampli | Achat non confirmé |
+| Condensateur céramique | 100 nF, X7R, ≥ 10 V | 1 | GPIO8/GND, mesure de la batterie | Achat non confirmé |
+| Résistance | 100 kΩ, 1 %, 1/4 W | 2 | Pont de mesure de la batterie | Achat non confirmé |
 | Condensateur électrolytique | 470 µF, ≥ 10 V, polarisé | 1 | Vin/GND de l'ampli | Achat non confirmé |
 | Résistance | 100 Ω, 1 W | 0 ou 1 | Entre rails 5 V et GND, seulement si le SW6106 se coupe seul | Facultatif |
 
@@ -51,4 +53,5 @@ et à 4 A sous 9/12 V. Voir [pinout.md](pinout.md), « Courant de charge ».
 | Plaque de prototypage | — | 1 | À vérifier |
 | Fils et connecteurs | — | Divers | À vérifier |
 | Inserts laiton et vis | M3 | Divers | Achat non confirmé |
+| Fenêtre des LED du SW6106 | Plexiglas ou PETG transparent, 1 à 2 mm | 1 | À concevoir |
 | Boîtier | PLA, impression 3D | 1 | À concevoir |

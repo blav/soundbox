@@ -3,6 +3,9 @@
 
 // GPIO4..7, in the order volume, A, B, C
 #define BOARD_POT_CHANNELS {ADC_CHANNEL_3, ADC_CHANNEL_4, ADC_CHANNEL_5, ADC_CHANNEL_6}
+// GPIO8, middle of a 2 x 100 kOhm divider on the cell
+#define BOARD_BATTERY_CHANNEL ADC_CHANNEL_7
+#define BOARD_BATTERY_RATIO 2
 #define BOARD_MODE_SWITCH GPIO_NUM_15
 
 #define BOARD_I2S_BCLK GPIO_NUM_16
