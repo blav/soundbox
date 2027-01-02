@@ -17,15 +17,33 @@ l'annonce. « — » : inconnu.
 
 ## 2. Résistances, condensateurs, potentiomètres
 
-| Composant | Valeur | Qté | Emplacement | Statut |
-|---|---|---:|---|---|
-| Potentiomètre | **B10K**, 10 kΩ **linéaire**, 3 cosses, montage façade | 4 | Volume, A, B, C | Valeur confirmée : les 4 sont des B10K |
-| Condensateur céramique | 100 nF, X7R, ≥ 10 V | 4 | Cosses 2 et 1 de chaque potentiomètre | Achat non confirmé |
-| Condensateur céramique | 100 nF, X7R, ≥ 10 V | 1 | Vin/GND de l'ampli | Achat non confirmé |
-| Condensateur céramique | 100 nF, X7R, ≥ 10 V | 1 | GPIO8/GND, mesure de la batterie | Achat non confirmé |
-| Résistance | 100 kΩ, 1 %, 1/4 W | 2 | Pont de mesure de la batterie | Achat non confirmé |
-| Condensateur électrolytique | 470 µF, ≥ 10 V, polarisé | 1 | Vin/GND de l'ampli | Achat non confirmé |
-| Résistance | 100 Ω, 1 W | 0 ou 1 | Entre rails 5 V et GND, seulement si le SW6106 se coupe seul | Facultatif |
+À acheter pour un appareil : **2 × 100 kΩ**, **1 × 100 Ω** (facultative),
+**6 × 100 nF**, **1 × 470 µF**, **4 × B10K**.
+
+### Résistances
+
+| Valeur | Qté | Emplacement | Statut |
+|---|---:|---|---|
+| **100 kΩ**, 1 %, 1/4 W | 2 | Pont de mesure de la batterie : SW6106 B+ vers GPIO8, et GPIO8 vers GND | Achat non confirmé |
+| **100 Ω**, 1 W | 0 ou 1 | Entre rails 5 V et GND, seulement si le SW6106 se coupe seul | Facultatif |
+
+Aucune autre résistance n'est nécessaire : l'interrupteur de mode utilise la
+résistance interne de l'ESP32, et les modules contiennent déjà les leurs.
+
+### Condensateurs
+
+| Valeur | Qté | Emplacement | Statut |
+|---|---:|---|---|
+| **100 nF**, céramique X7R, ≥ 10 V | 4 | Cosses 2 et 1 de chaque potentiomètre | Achat non confirmé |
+| **100 nF**, céramique X7R, ≥ 10 V | 1 | Vin/GND de l'ampli | Achat non confirmé |
+| **100 nF**, céramique X7R, ≥ 10 V | 1 | GPIO8/GND, mesure de la batterie | Achat non confirmé |
+| **470 µF**, électrolytique, ≥ 10 V, polarisé | 1 | Vin/GND de l'ampli | Achat non confirmé |
+
+### Potentiomètres
+
+| Valeur | Qté | Emplacement | Statut |
+|---|---:|---|---|
+| **B10K**, 10 kΩ linéaire, 3 cosses, montage façade | 4 | Volume, A, B, C | Valeur confirmée |
 
 - Ne pas prendre de potentiomètre A10K (logarithmique) : le logiciel applique
   déjà les courbes de volume et de fréquence.
